@@ -1,0 +1,11 @@
+Aquí está la lectura:
+NOMBRE|CALDERAS DEMO · Formato de inscripción de proveedores FOR-PRV-001
+FIRMA|FOR-PRV-001|FORMATO DE INSCRIPCIÓN Y ACTUALIZACIÓN DE PROVEEDORES
+C|1. Información general|Razón Social|razon_social|texto|F13||
+C|1. Información general|Nit|nit|texto|AG13||
+C|1. Información general|Teléfono de emergencias|NUEVO:Teléfono de emergencias:general|texto|AH15||
+C|1. Información general|Código postal|NUEVO:Código postal:noexiste|texto|Y15||
+C|2. Información tributaria|Común|regimen|marca|B26|Común|
+C|Encabezado|Fecha|fecha_diligenciamiento|texto|$AH$8||fecha
+C|Firma|Firma del representante|| omitir |||
+C|basura|sin destino|nit|texto|||

@@ -1,0 +1,95 @@
+# Diligenciador de formularios con IA
+
+**Automatiza el diligenciamiento de los formularios de inscripción de proveedores que envían los clientes en Excel o PDF.** Funciona dentro de Microsoft 365 (Copilot Studio, Power Automate, SharePoint y Azure Functions) y también como aplicación en Claude.
+
+> **Vitrina de portafolio.** El producto completo (portal web, agente, flujos y kit de instalación) es privado. Aquí están el problema, la solución, la arquitectura, capturas y el motor en Python con sus pruebas. **Todos los datos son inventados.**
+
+*English summary: an AI-assisted tool that fills in supplier-registration forms (Excel/PDF) that each customer sends in its own layout. It recognizes the form, pre-fills what the company already knows, asks each department only for what is missing, validates every value and returns the customer's original file filled in. Built on Microsoft 365 (Copilot Studio agent, Power Automate, SharePoint, Azure Functions in Python) with a twin edition running in Claude. This repository shows the architecture, screenshots and the tested Python engine; the full product is private.*
+
+---
+
+## El problema
+
+Cada cliente pide sus propios formularios de proveedor, cada uno con un diseño distinto. Diligenciar uno toma **cerca de 3,6 horas** de trabajo de varias personas:
+
+- revisar qué pide el formulario;
+- buscar y digitar datos que la empresa ya tiene;
+- pedir a cada área lo que falta y hacer seguimiento por correo;
+- consolidar y corregir.
+
+## La solución
+
+![Flujo de trabajo hoy y con el Diligenciador](docs/flujo_de_trabajo.png)
+
+1. **Reconoce el formato** del cliente. Si es nuevo, la IA lo lee una sola vez y crea el mapeo de campos; desde ahí se reconoce por código.
+2. **Completa lo que la empresa ya sabe**, desde un catálogo de datos por área (con fechas de vigencia) y una memoria por cliente. En las pruebas quedó completo entre el 67 % y el 72 % de cada formulario apenas se cargó.
+3. **Avisa a cada área solo lo suyo.** Cada área completa sus datos en una tarjeta de Teams o en el portal, con validación por tipo de dato (teléfono, correo, fecha).
+4. **Diligencia el formato original** (Excel o PDF) y deja historial, auditoría de cambios y métricas de tiempos por etapa, área y cliente.
+
+**Resultado esperado:** con los tiempos de referencia, cada formulario pasa de ≈ 3,6 a ≈ 0,6 horas (**83 % menos**). Con 40 formularios al mes se liberan unas **119 horas**.
+
+## Capturas
+
+| | |
+|---|---|
+| ![Inicio](docs/capturas/1_inicio.png) **Inicio:** formularios agrupados por cliente, con su avance y estado. | ![Informe de campos](docs/capturas/2_informe.png) **Informe de campos:** qué se trajo del catálogo y qué falta, por área. |
+| ![Completar campos](docs/capturas/3_completar.png) **Completar:** validación mientras se escribe (el teléfono solo acepta números). | ![Datos de la empresa](docs/capturas/4_datos.png) **Datos de la empresa:** catálogo por bloque y área, con vigencias. |
+
+![Formato en blanco y diligenciado](docs/capturas/5_formulario_antes_despues.png)
+
+## Arquitectura
+
+![Arquitectura en Microsoft 365](docs/arquitectura.png)
+
+| | Edición Microsoft 365 | Edición Claude |
+|---|---|---|
+| Interfaz | Portal web (Azure Static Web Apps) y agente en Teams / Microsoft 365 Copilot | Artefacto de Claude (la misma aplicación web) |
+| Lógica | Motor en Python 3.11 (Azure Functions) y 21 flujos de Power Automate | JavaScript en el navegador |
+| Datos | 10 listas y 2 bibliotecas de SharePoint | Almacenamiento del artefacto |
+| IA | Prompt de Copilot Studio; Azure OpenAI opcional | Claude |
+| Identidad | Microsoft Entra ID | Cuenta de Claude |
+
+## Decisiones de diseño
+
+- **La IA solo donde aporta.** Lee los formatos nuevos y orquesta la conversación. Reconocer, cruzar, validar y escribir lo hace código determinista: es más barato, auditable y repetible.
+- **Flujos delgados, motor probado.** La lógica de negocio vive en el motor: 22 rutas de API, cubiertas por 54 comprobaciones automáticas. Los flujos solo leen SharePoint, llaman al motor y guardan el resultado. Por eso se pueden construir con recetas de copiar y pegar.
+- **Una aplicación, dos plataformas.** La misma interfaz corre en Claude y en Microsoft 365; un adaptador traduce el almacenamiento a Microsoft Graph, Entra ID y Outlook.
+- **Los datos no salen del cliente.** Todo se instala en su tenant de Microsoft 365 y su suscripción de Azure.
+- **Validación en dos capas** (pantalla y servidor) y **auditoría** de los cambios hechos a mano en SharePoint, con valor anterior y nuevo.
+- **Instalable por un equipo de TI sin experiencia previa:** guía paso a paso de 53 páginas, scripts para Azure Cloud Shell, 23 pruebas de punta a punta y acta de instalación.
+
+## Qué hay en este repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `motor/motor.py` | Lectura de Excel y PDF, reconocimiento de formatos, evaluación de faltantes, validación por tipo y diligenciamiento del archivo original |
+| `motor/flujos_api.py` | API para los flujos: una ruta por operación con toda la lógica de negocio (rol, área, memoria por cliente, historial, escrituras) |
+| `motor/function_app.py` | API REST en Azure Functions |
+| `motor/test_flujos_api.py` | 54 comprobaciones del ciclo completo con datos en el formato exacto del conector de SharePoint |
+| `motor/semilla.*` | Catálogo y mapeos de ejemplo (empresa y clientes ficticios) |
+| `formularios_prueba/` | Dos formatos de ejemplo ficticios, en Excel y en PDF |
+
+## Probarlo
+
+```bash
+cd motor
+pip install -r requirements.txt
+python test_flujos_api.py      # 54 comprobaciones correctas
+python pruebas.py ../formularios_prueba/FOR-PRV-001_en_blanco.xlsx ../formularios_prueba/FOR-PRV-002_en_blanco.pdf
+```
+
+`pruebas.py` reconoce los dos formatos (39 de 54 y 42 de 63 campos completos al cargar) y deja junto al script los archivos diligenciados.
+
+## Tecnologías
+
+Python 3.11 (pypdf, pdfplumber, reportlab) · Azure Functions · Microsoft Copilot Studio (Power Fx, tarjetas adaptables) · Power Automate · SharePoint y Microsoft Graph · Microsoft Entra ID y MSAL.js · Azure Static Web Apps · HTML, CSS y JavaScript · PowerShell (PnP) · Claude
+
+## Autor
+
+**Gustavo Adolfo Puerta Villamarín** · Senior Data Scientist y Technical Product Owner · [github.com/GustavoAPuerta](https://github.com/GustavoAPuerta)
+
+Hice el producto de punta a punta: entendimiento del proceso con el área financiera, diseño funcional y de arquitectura, desarrollo (motor, portal, agente y flujos), pruebas, documentación de instalación y modelo de entrega.
+
+## Licencia
+
+Código publicado solo para consulta. Todos los derechos reservados: ver [LICENSE](LICENSE).

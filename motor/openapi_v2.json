@@ -1,0 +1,768 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Motor de formularios",
+    "version": "2.4",
+    "description": "Reconoce formularios Excel y PDF, indica qué campos faltan y los diligencia en su formato original."
+  },
+  "host": "NOMBRE-DE-TU-FUNCION.azurewebsites.net",
+  "basePath": "/api",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "clave": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "x-functions-key"
+    }
+  },
+  "security": [
+    {
+      "clave": []
+    }
+  ],
+  "paths": {
+    "/analizar": {
+      "post": {
+        "operationId": "AnalizarFormulario",
+        "summary": "Analizar formulario",
+        "description": "Reconoce el formato de un formulario Excel o PDF y devuelve cuántos campos tienen información en la base y cuáles faltan. Si el formato es nuevo devuelve el prompt para leerlo.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Entrada"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evaluación",
+            "schema": {
+              "$ref": "#/definitions/Evaluacion"
+            }
+          }
+        }
+      }
+    },
+    "/interpretar": {
+      "post": {
+        "operationId": "InterpretarLectura",
+        "summary": "Interpretar lectura de un formato nuevo",
+        "description": "Convierte la respuesta del modelo (líneas NOMBRE, FIRMA y C) en una plantilla lista para guardar.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "respuesta",
+                "tipo"
+              ],
+              "properties": {
+                "respuesta": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "xlsx",
+                    "pdf"
+                  ]
+                },
+                "campos": {
+                  "type": "string",
+                  "description": "JSON de la lista de campos"
+                },
+                "bloques": {
+                  "type": "string",
+                  "description": "JSON de la lista de bloques"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Plantilla",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nombre": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string"
+                },
+                "firma": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "campos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "nuevos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/diligenciar": {
+      "post": {
+        "operationId": "DiligenciarFormulario",
+        "summary": "Diligenciar formulario",
+        "description": "Devuelve el archivo original diligenciado con los valores de la base. Responde 409 si falta algún campo.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Entrada"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archivo diligenciado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nombre": {
+                  "type": "string"
+                },
+                "archivo_b64": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer"
+                },
+                "completos": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Formulario incompleto",
+            "schema": {
+              "$ref": "#/definitions/Evaluacion"
+            }
+          }
+        }
+      }
+    },
+    "/reevaluar": {
+      "post": {
+        "operationId": "ReevaluarFormularios",
+        "summary": "Reevaluar formularios abiertos",
+        "description": "Después de cambiar un dato, vuelve a evaluar los formularios en proceso sin necesidad del archivo.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "formularios",
+                "plantillas",
+                "valores"
+              ],
+              "properties": {
+                "formularios": {
+                  "type": "string",
+                  "description": "JSON: lista de {id, plantilla_id, valores_formulario}"
+                },
+                "plantillas": {
+                  "type": "string"
+                },
+                "valores": {
+                  "type": "string"
+                },
+                "campos": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evaluaciones",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "formularios": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/Evaluacion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metricas": {
+      "post": {
+        "operationId": "MetricasProceso",
+        "summary": "Métricas del proceso",
+        "description": "Indicadores a partir de DF_Formularios y DF_Historial: recibidos por mes y semana, tiempos por etapa (en horas), por tipo de archivo, por cliente y por área.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "formularios",
+                "historial"
+              ],
+              "properties": {
+                "formularios": {
+                  "type": "string",
+                  "description": "JSON: lista de {id, nombre, tipo, cliente, creado, completo_en, diligenciado_en, total_inicial, completos_inicial, faltantes}"
+                },
+                "historial": {
+                  "type": "string",
+                  "description": "JSON: lista de {formulario, fecha, usuario, evento, area, campos}"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicadores",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/validar": {
+      "post": {
+        "operationId": "ValidarValor",
+        "summary": "Validar el formato de un valor",
+        "description": "Comprueba que un valor cumple el formato de su campo: teléfono (solo números), correo válido, fecha (en el formato que pide el formulario o dd/mm/aaaa) o alfanumérico. Devuelve el valor normalizado que se debe guardar.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "campo",
+                "valor"
+              ],
+              "properties": {
+                "campo": {
+                  "type": "string",
+                  "description": "JSON del campo: {id, nombre, tipo, opciones, ambito}"
+                },
+                "valor": {
+                  "type": "string"
+                },
+                "plantilla": {
+                  "type": "string",
+                  "description": "JSON de la plantilla del formulario, para tomar el formato de fecha"
+                },
+                "patron": {
+                  "type": "string",
+                  "description": "Formato de fecha explícito, por ejemplo aaaa-mm-dd"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "valido": {
+                  "type": "boolean"
+                },
+                "valor": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string"
+                },
+                "formato": {
+                  "type": "string"
+                },
+                "mensaje": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tarjeta": {
+      "post": {
+        "operationId": "TarjetaCampos",
+        "summary": "Tarjeta para diligenciar campos",
+        "description": "Devuelve una tarjeta adaptable con una entrada por campo. Cada entrada valida su formato y Guardar no envía hasta que todo lo obligatorio esté correcto.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "campos"
+              ],
+              "properties": {
+                "campos": {
+                  "type": "string",
+                  "description": "JSON: lista de campos a pedir {id, nombre, tipo, opciones, opcional, ambito}"
+                },
+                "plantilla": {
+                  "type": "string"
+                },
+                "valores": {
+                  "type": "string"
+                },
+                "titulo": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/validar_lote": {
+      "post": {
+        "operationId": "ValidarLote",
+        "summary": "Validar las respuestas de la tarjeta",
+        "description": "Valida todas las respuestas a la vez y devuelve los valores normalizados. Si hay un error no se debe guardar ninguna.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "campos",
+                "respuestas"
+              ],
+              "properties": {
+                "campos": {
+                  "type": "string"
+                },
+                "respuestas": {
+                  "type": "string",
+                  "description": "JSON clave → valor escrito; NA = no aplica"
+                },
+                "plantilla": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/buscar": {
+      "post": {
+        "operationId": "BuscarFormularios",
+        "summary": "Buscar formularios",
+        "description": "Filtra por texto (parcial), estado, fechas y cliente. Sin cliente devuelve 4 clientes por página con sus 4 formularios más recientes; con cliente, todos los suyos.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "formularios"
+              ],
+              "properties": {
+                "formularios": {
+                  "type": "string",
+                  "description": "JSON: lista {id, nombre, cliente, nit, formato, estado, creado, faltantes}"
+                },
+                "texto": {
+                  "type": "string"
+                },
+                "estado": {
+                  "type": "string",
+                  "enum": [
+                    "todos",
+                    "incompleto",
+                    "completo",
+                    "diligenciado"
+                  ]
+                },
+                "desde": {
+                  "type": "string"
+                },
+                "hasta": {
+                  "type": "string"
+                },
+                "cliente": {
+                  "type": "string"
+                },
+                "pagina": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/exportar": {
+      "post": {
+        "operationId": "ExportarCsv",
+        "summary": "Exportar a CSV",
+        "description": "Devuelve el texto de un CSV que abre Excel (punto y coma, UTF-8).",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "tipo",
+                "filas"
+              ],
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "formularios",
+                    "datos",
+                    "historial",
+                    "auditoria"
+                  ]
+                },
+                "filas": {
+                  "type": "string",
+                  "description": "JSON: lista de filas"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/cambios": {
+      "post": {
+        "operationId": "DetalleCambios",
+        "summary": "Detalle de un cambio para auditoría",
+        "description": "Compara dos versiones de un elemento y describe qué cambió.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "despues"
+              ],
+              "properties": {
+                "antes": {
+                  "type": "string"
+                },
+                "despues": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/puede_eliminar": {
+      "post": {
+        "operationId": "PuedeEliminar",
+        "summary": "Comprobar si se puede eliminar",
+        "description": "Aplica las protecciones: no elimina lo que está en uso y propone la alternativa.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "tipo",
+                "clave"
+              ],
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "campo",
+                    "area",
+                    "bloque",
+                    "cliente",
+                    "formato",
+                    "usuario",
+                    "formulario"
+                  ]
+                },
+                "clave": {
+                  "type": "string"
+                },
+                "datos": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/tarjeta_inicio": {
+      "post": {
+        "operationId": "TarjetaInicio",
+        "summary": "Tarjeta de inicio",
+        "description": "Cifras de cabecera y clientes con sus formularios más recientes, como la pantalla de inicio.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "formularios"
+              ],
+              "properties": {
+                "formularios": {
+                  "type": "string"
+                },
+                "texto": {
+                  "type": "string"
+                },
+                "estado": {
+                  "type": "string"
+                },
+                "desde": {
+                  "type": "string"
+                },
+                "hasta": {
+                  "type": "string"
+                },
+                "pagina": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Entrada": {
+      "type": "object",
+      "required": [
+        "nombre",
+        "archivo_b64"
+      ],
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "description": "Nombre del archivo con extensión"
+        },
+        "archivo_b64": {
+          "type": "string",
+          "description": "Contenido del archivo en base64"
+        },
+        "plantillas": {
+          "type": "string",
+          "description": "JSON con la lista de plantillas (para analizar)"
+        },
+        "plantilla": {
+          "type": "string",
+          "description": "JSON de la plantilla a usar (para diligenciar)"
+        },
+        "valores": {
+          "type": "string",
+          "description": "JSON clave → valor de los campos, o la lista de filas de DF_Campos con Clave, Valor y NoAplica"
+        },
+        "valores_formulario": {
+          "type": "string",
+          "description": "JSON clave → valor con los datos propios de este formulario"
+        },
+        "campos": {
+          "type": "string",
+          "description": "JSON de la lista de campos (id, nombre, bloque, ambito, opciones)"
+        },
+        "bloques": {
+          "type": "string",
+          "description": "JSON de la lista de bloques (id, nombre)"
+        },
+        "borrador": {
+          "type": "boolean",
+          "description": "true para diligenciar aunque falten campos"
+        },
+        "valores_cliente": {
+          "type": "string",
+          "description": "JSON clave → valor con los datos guardados del cliente (DF_Clientes.ValoresJson). Solo para analizar."
+        }
+      }
+    },
+    "Evaluacion": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "type": "string"
+        },
+        "reconocido": {
+          "type": "boolean"
+        },
+        "plantilla_id": {
+          "type": "string"
+        },
+        "plantilla_nombre": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "completos": {
+          "type": "integer"
+        },
+        "faltantes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sin_mapeo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "puede_diligenciar": {
+          "type": "boolean"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "cliente_id": {
+          "type": "string"
+        },
+        "previos": {
+          "type": "object",
+          "description": "Datos del cliente que se copian al formulario nuevo"
+        },
+        "inexistentes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Datos que el formato pide y cuyo campo fue eliminado de DF_Campos: [{clave, etiqueta, bloque}]. Hay que restaurarlos."
+        },
+        "opcionales_vacios": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Campos opcionales sin dato: no impiden diligenciar"
+        }
+      }
+    }
+  }
+}

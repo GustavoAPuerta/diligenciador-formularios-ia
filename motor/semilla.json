@@ -1,0 +1,2677 @@
+{
+ "areas": [
+  {
+   "id": "adm",
+   "nombre": "Administración",
+   "responsable": "",
+   "email": ""
+  },
+  {
+   "id": "con",
+   "nombre": "Contabilidad e Impuestos",
+   "responsable": "",
+   "email": ""
+  },
+  {
+   "id": "tes",
+   "nombre": "Tesorería",
+   "responsable": "",
+   "email": ""
+  },
+  {
+   "id": "jur",
+   "nombre": "Jurídica",
+   "responsable": "",
+   "email": ""
+  },
+  {
+   "id": "car",
+   "nombre": "Cartera y Facturación",
+   "responsable": "",
+   "email": ""
+  },
+  {
+   "id": "hsq",
+   "nombre": "HSEQ",
+   "responsable": "",
+   "email": ""
+  }
+ ],
+ "bloques": [
+  {
+   "id": "solicitud",
+   "nombre": "Datos de la solicitud",
+   "area": "adm",
+   "orden": 1
+  },
+  {
+   "id": "general",
+   "nombre": "Información general",
+   "area": "adm",
+   "orden": 2
+  },
+  {
+   "id": "contactos",
+   "nombre": "Contactos",
+   "area": "adm",
+   "orden": 3
+  },
+  {
+   "id": "rep_legal",
+   "nombre": "Representante legal",
+   "area": "jur",
+   "orden": 4
+  },
+  {
+   "id": "rep_suplente",
+   "nombre": "Representante legal suplente",
+   "area": "jur",
+   "orden": 5
+  },
+  {
+   "id": "tributaria",
+   "nombre": "Información tributaria",
+   "area": "con",
+   "orden": 6
+  },
+  {
+   "id": "actividad",
+   "nombre": "Actividad económica",
+   "area": "con",
+   "orden": 7
+  },
+  {
+   "id": "referencias",
+   "nombre": "Referencias comerciales",
+   "area": "car",
+   "orden": 8
+  },
+  {
+   "id": "bancaria",
+   "nombre": "Información bancaria",
+   "area": "tes",
+   "orden": 9
+  },
+  {
+   "id": "gestion",
+   "nombre": "Sistemas de gestión",
+   "area": "hsq",
+   "orden": 10
+  },
+  {
+   "id": "propiedad",
+   "nombre": "Propiedad y operación",
+   "area": "adm",
+   "orden": 11
+  },
+  {
+   "id": "facturacion",
+   "nombre": "Facturación y pagos",
+   "area": "car",
+   "orden": 12
+  },
+  {
+   "id": "declaraciones",
+   "nombre": "Declaraciones y autorizaciones",
+   "area": "jur",
+   "orden": 13
+  }
+ ],
+ "campos": [
+  {
+   "id": "tipo_solicitud",
+   "nombre": "Tipo de solicitud",
+   "bloque": "solicitud",
+   "valor": "",
+   "ambito": "formulario",
+   "vigenciaDias": 0,
+   "opciones": [
+    "Creación",
+    "Modificación",
+    "Eliminación"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "fecha_diligenciamiento",
+   "nombre": "Fecha de diligenciamiento",
+   "bloque": "solicitud",
+   "valor": "",
+   "ambito": "auto",
+   "vigenciaDias": 0,
+   "tipo": "fecha"
+  },
+  {
+   "id": "razon_social",
+   "nombre": "Nombre o razón social",
+   "bloque": "general",
+   "valor": "INDUSTRIAS EJEMPLO S.A.S.",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "sigla",
+   "nombre": "Sigla",
+   "bloque": "general",
+   "valor": "IEJ",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "nit",
+   "nombre": "NIT",
+   "bloque": "general",
+   "valor": "900123456-7",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "direccion",
+   "nombre": "Dirección",
+   "bloque": "general",
+   "valor": "Calle 10 # 20-30 Oficina 401",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "barrio",
+   "nombre": "Barrio",
+   "bloque": "general",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "ciudad",
+   "nombre": "Ciudad",
+   "bloque": "general",
+   "valor": "CALI",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "departamento",
+   "nombre": "Departamento",
+   "bloque": "general",
+   "valor": "VALLE",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "telefono_fijo",
+   "nombre": "Teléfono fijo",
+   "bloque": "general",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "celular",
+   "nombre": "Celular de la empresa",
+   "bloque": "general",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "pagina_web",
+   "nombre": "Página web",
+   "bloque": "general",
+   "valor": "https://www.example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "email_fe",
+   "nombre": "E-mail de facturación electrónica",
+   "bloque": "contactos",
+   "valor": "facturacion@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "contacto_fe",
+   "nombre": "Contacto facturación electrónica",
+   "bloque": "contactos",
+   "valor": "LAURA MARTÍNEZ",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "cel_fe",
+   "nombre": "Celular contacto facturación electrónica",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "email_cartera",
+   "nombre": "E-mail cartera",
+   "bloque": "contactos",
+   "valor": "cartera@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "contacto_cartera",
+   "nombre": "Contacto cartera",
+   "bloque": "contactos",
+   "valor": "ANDRÉS GÓMEZ",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "cel_cartera",
+   "nombre": "Celular contacto cartera",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "email_compras",
+   "nombre": "E-mail compras",
+   "bloque": "contactos",
+   "valor": "compras@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "contacto_compras",
+   "nombre": "Contacto compras",
+   "bloque": "contactos",
+   "valor": "CAMILA RÍOS",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "cel_compras",
+   "nombre": "Celular contacto compras",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "email_almacen",
+   "nombre": "E-mail almacén",
+   "bloque": "contactos",
+   "valor": "almacen@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "contacto_almacen",
+   "nombre": "Contacto almacén",
+   "bloque": "contactos",
+   "valor": "LAURA MARTÍNEZ",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "cel_almacen",
+   "nombre": "Celular contacto almacén",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c1_cargo",
+   "nombre": "Contacto 1: cargo",
+   "bloque": "contactos",
+   "valor": "CARTERA",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "c1_nombre",
+   "nombre": "Contacto 1: nombre",
+   "bloque": "contactos",
+   "valor": "DIANA LÓPEZ",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "c1_tel",
+   "nombre": "Contacto 1: teléfono/extensión",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c1_cel",
+   "nombre": "Contacto 1: celular",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c1_email",
+   "nombre": "Contacto 1: e-mail",
+   "bloque": "contactos",
+   "valor": "cartera@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "c2_cargo",
+   "nombre": "Contacto 2: cargo",
+   "bloque": "contactos",
+   "valor": "FACTURACION",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "c2_nombre",
+   "nombre": "Contacto 2: nombre",
+   "bloque": "contactos",
+   "valor": "LAURA MARTÍNEZ",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "c2_tel",
+   "nombre": "Contacto 2: teléfono/extensión",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c2_cel",
+   "nombre": "Contacto 2: celular",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c2_email",
+   "nombre": "Contacto 2: e-mail",
+   "bloque": "contactos",
+   "valor": "almacen@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "c3_cargo",
+   "nombre": "Contacto 3: cargo",
+   "bloque": "contactos",
+   "valor": "INGENIERO DE VENTAS",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "c3_nombre",
+   "nombre": "Contacto 3: nombre",
+   "bloque": "contactos",
+   "valor": "Julián Herrera",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "c3_tel",
+   "nombre": "Contacto 3: teléfono/extensión",
+   "bloque": "contactos",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c3_cel",
+   "nombre": "Contacto 3: celular",
+   "bloque": "contactos",
+   "valor": "3001234567",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "c3_email",
+   "nombre": "Contacto 3: e-mail",
+   "bloque": "contactos",
+   "valor": "ventas@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "rl_nombre",
+   "nombre": "Nombres y apellidos",
+   "bloque": "rep_legal",
+   "valor": "CARLOS ANDRÉS RAMÍREZ PÉREZ",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "rl_cedula",
+   "nombre": "Cédula",
+   "bloque": "rep_legal",
+   "valor": "1000000001",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "rl_ciudad_exp",
+   "nombre": "Ciudad de expedición de la cédula",
+   "bloque": "rep_legal",
+   "valor": "BOGOTA",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "rl_email",
+   "nombre": "E-mail",
+   "bloque": "rep_legal",
+   "valor": "gerencia@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "email"
+  },
+  {
+   "id": "rl_telefono",
+   "nombre": "Teléfono",
+   "bloque": "rep_legal",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "rl_celular",
+   "nombre": "Celular",
+   "bloque": "rep_legal",
+   "valor": "3007654321",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "rls_nombre",
+   "nombre": "Nombres y apellidos",
+   "bloque": "rep_suplente",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "rls_cedula",
+   "nombre": "Cédula",
+   "bloque": "rep_suplente",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "rls_email",
+   "nombre": "E-mail",
+   "bloque": "rep_suplente",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "email"
+  },
+  {
+   "id": "rls_telefono",
+   "nombre": "Teléfono",
+   "bloque": "rep_suplente",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "rls_celular",
+   "nombre": "Celular",
+   "bloque": "rep_suplente",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "regimen",
+   "nombre": "Régimen",
+   "bloque": "tributaria",
+   "valor": "Común",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "Común",
+    "Simplificado"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "tipo_persona",
+   "nombre": "Tipo de persona",
+   "bloque": "tributaria",
+   "valor": "Jurídica",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "Jurídica",
+    "Natural"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "ret_renta",
+   "nombre": "Retenedor de renta",
+   "bloque": "tributaria",
+   "valor": "SI",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "ret_iva",
+   "nombre": "Retenedor de IVA",
+   "bloque": "tributaria",
+   "valor": "SI",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "ret_ica",
+   "nombre": "Retenedor de ICA",
+   "bloque": "tributaria",
+   "valor": "NO",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "contrib_ica",
+   "nombre": "Contribuyente de industria y comercio",
+   "bloque": "tributaria",
+   "valor": "SI",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "ica_municipio",
+   "nombre": "ICA: municipio",
+   "bloque": "tributaria",
+   "valor": "CALI",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ica_codigo",
+   "nombre": "ICA: código de actividad",
+   "bloque": "tributaria",
+   "valor": "4659",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ica_tarifa",
+   "nombre": "ICA: tarifa",
+   "bloque": "tributaria",
+   "valor": "7.7",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "autoret_resolucion",
+   "nombre": "Autorretenedor de renta: resolución N°",
+   "bloque": "tributaria",
+   "valor": "00001",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "fe_recibo_celular",
+   "nombre": "Recibo de factura electrónica: celular",
+   "bloque": "tributaria",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "fe_recibo_nombre",
+   "nombre": "Recibo de factura electrónica: nombre",
+   "bloque": "tributaria",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "fe_recibo_direccion",
+   "nombre": "Recibo de factura electrónica: dirección",
+   "bloque": "tributaria",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "actividad_desc",
+   "nombre": "Descripción de la actividad económica",
+   "bloque": "actividad",
+   "valor": "COMERCIO AL POR MAYOR DE OTROS TIPOS DE MAQUINARIA Y EQUIPO N.C.P",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "ciiu",
+   "nombre": "Código CIIU",
+   "bloque": "actividad",
+   "valor": "4659",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref1_empresa",
+   "nombre": "Referencia 1: empresa",
+   "bloque": "referencias",
+   "valor": "TRANSPORTES MODELO S.A.S.",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref1_contacto",
+   "nombre": "Referencia 1: contacto",
+   "bloque": "referencias",
+   "valor": "MARÍA TORRES",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref1_tel",
+   "nombre": "Referencia 1: teléfono",
+   "bloque": "referencias",
+   "valor": "602 000 0001",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "ref1_email",
+   "nombre": "Referencia 1: e-mail",
+   "bloque": "referencias",
+   "valor": "contacto@example.org",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "email"
+  },
+  {
+   "id": "ref2_empresa",
+   "nombre": "Referencia 2: empresa",
+   "bloque": "referencias",
+   "valor": "SUMINISTROS EJEMPLO LTDA",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref2_contacto",
+   "nombre": "Referencia 2: contacto",
+   "bloque": "referencias",
+   "valor": "COMPRAS",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref2_tel",
+   "nombre": "Referencia 2: teléfono",
+   "bloque": "referencias",
+   "valor": "3001112233 / 3004445566",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "ref2_email",
+   "nombre": "Referencia 2: e-mail",
+   "bloque": "referencias",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "email"
+  },
+  {
+   "id": "ref3_empresa",
+   "nombre": "Referencia 3: empresa",
+   "bloque": "referencias",
+   "valor": "LOGÍSTICA DEMO S.A.",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref3_contacto",
+   "nombre": "Referencia 3: contacto",
+   "bloque": "referencias",
+   "valor": "PEDRO SALAZAR",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "ref3_tel",
+   "nombre": "Referencia 3: teléfono",
+   "bloque": "referencias",
+   "valor": "601 000 0002",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "telefono"
+  },
+  {
+   "id": "ref3_email",
+   "nombre": "Referencia 3: e-mail",
+   "bloque": "referencias",
+   "valor": "pedro.salazar@example.net",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "email"
+  },
+  {
+   "id": "banco",
+   "nombre": "Banco",
+   "bloque": "bancaria",
+   "valor": "BANCO EJEMPLO",
+   "ambito": "maestro",
+   "vigenciaDias": 180,
+   "tipo": "texto"
+  },
+  {
+   "id": "banco_sucursal",
+   "nombre": "Sucursal",
+   "bloque": "bancaria",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 180,
+   "tipo": "texto"
+  },
+  {
+   "id": "banco_tipo_cuenta",
+   "nombre": "Tipo de cuenta",
+   "bloque": "bancaria",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 180,
+   "opciones": [
+    "Ahorros",
+    "Corriente"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "banco_cuenta",
+   "nombre": "Número de cuenta",
+   "bloque": "bancaria",
+   "valor": "000123456789",
+   "ambito": "maestro",
+   "vigenciaDias": 180,
+   "tipo": "texto"
+  },
+  {
+   "id": "banco_telefono",
+   "nombre": "Teléfono del banco",
+   "bloque": "bancaria",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 180,
+   "tipo": "telefono"
+  },
+  {
+   "id": "banco_ciudad",
+   "nombre": "Ciudad del banco",
+   "bloque": "bancaria",
+   "valor": "CALI",
+   "ambito": "maestro",
+   "vigenciaDias": 180,
+   "tipo": "texto"
+  },
+  {
+   "id": "sg_calidad",
+   "nombre": "Sistema de gestión de calidad",
+   "bloque": "gestion",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "sg_sst",
+   "nombre": "Sistema de seguridad y salud en el trabajo",
+   "bloque": "gestion",
+   "valor": "SI",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "sg_sst_pct",
+   "nombre": "SST: porcentaje de cumplimiento",
+   "bloque": "gestion",
+   "valor": "100",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "sg_ambiental",
+   "nombre": "Sistema de gestión ambiental",
+   "bloque": "gestion",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "sg_pesv",
+   "nombre": "Plan estratégico de seguridad vial",
+   "bloque": "gestion",
+   "valor": "SI",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "sg_otros",
+   "nombre": "Otros sistemas de gestión",
+   "bloque": "gestion",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 365,
+   "tipo": "texto"
+  },
+  {
+   "id": "num_empleados",
+   "nombre": "Número de empleados",
+   "bloque": "propiedad",
+   "valor": "45",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "local_tenencia",
+   "nombre": "Local",
+   "bloque": "propiedad",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "opciones": [
+    "Propio",
+    "Alquilado"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "arrendador_nombre",
+   "nombre": "Nombre del arrendatario",
+   "bloque": "propiedad",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "arrendador_tel",
+   "nombre": "Teléfono del arrendatario",
+   "bloque": "propiedad",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "telefono"
+  },
+  {
+   "id": "vende_a",
+   "nombre": "Se le vende a",
+   "bloque": "propiedad",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "opciones": [
+    "Mayoristas",
+    "Minoristas",
+    "Usuario Final"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "fact_contacto",
+   "nombre": "Contacto para la recepción de la facturación",
+   "bloque": "facturacion",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "fact_correo",
+   "nombre": "Correo para recepción de facturación",
+   "bloque": "facturacion",
+   "valor": "facturacion@example.com",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "email"
+  },
+  {
+   "id": "fact_dia_max",
+   "nombre": "Día máximo de facturación",
+   "bloque": "facturacion",
+   "valor": "",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  },
+  {
+   "id": "cond_pago",
+   "nombre": "Condiciones de pago",
+   "bloque": "facturacion",
+   "valor": "Contado",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "opciones": [
+    "Contado",
+    "Crédito"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "autoriza_datos",
+   "nombre": "Autoriza tratamiento de datos",
+   "bloque": "declaraciones",
+   "valor": "SI",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "opciones": [
+    "SI",
+    "NO"
+   ],
+   "tipo": "texto"
+  },
+  {
+   "id": "origen_fondos",
+   "nombre": "Origen de los fondos",
+   "bloque": "declaraciones",
+   "valor": "Comercialización de equipos industriales y servicios de ingeniería",
+   "ambito": "maestro",
+   "vigenciaDias": 0,
+   "tipo": "texto"
+  }
+ ],
+ "clientes": [
+  {
+   "id": "calderas_demo",
+   "nombre": "CALDERAS DEMO S.A.S.",
+   "nit": "901111111-1"
+  },
+  {
+   "id": "aceros_demo",
+   "nombre": "Aceros Demo",
+   "nit": ""
+  }
+ ],
+ "plantillas": [
+  {
+   "id": "calderas_demo_for_prv_001",
+   "cliente": "calderas_demo",
+   "nombre": "CALDERAS DEMO · Inscripción y actualización de proveedores (FOR-PRV-001)",
+   "tipo": "xlsx",
+   "firma": [
+    "FOR-PRV-001",
+    "INSCRIPCIÓN Y ACTUALIZACIÓN DE PROVEEDORES"
+   ],
+   "hoja": "FORMATO  INSCRIPCION PROVEEDOR",
+   "campos": [
+    {
+     "e": "Creación",
+     "b": "Encabezado",
+     "d": {
+      "c": "D8"
+     },
+     "k": "tipo_solicitud",
+     "t": "marca",
+     "m": "Creación"
+    },
+    {
+     "e": "Modificación",
+     "b": "Encabezado",
+     "d": {
+      "c": "M8"
+     },
+     "k": "tipo_solicitud",
+     "t": "marca",
+     "m": "Modificación"
+    },
+    {
+     "e": "Eliminación",
+     "b": "Encabezado",
+     "d": {
+      "c": "AA8"
+     },
+     "k": "tipo_solicitud",
+     "t": "marca",
+     "m": "Eliminación"
+    },
+    {
+     "e": "Fecha",
+     "b": "Encabezado",
+     "d": {
+      "c": "AH8"
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "fecha"
+    },
+    {
+     "e": "Razón social",
+     "b": "Información general",
+     "d": {
+      "c": "F13"
+     },
+     "k": "razon_social"
+    },
+    {
+     "e": "NIT / Cédula",
+     "b": "Información general",
+     "d": {
+      "c": "AG13"
+     },
+     "k": "nit"
+    },
+    {
+     "e": "Dirección empresa",
+     "b": "Información general",
+     "d": {
+      "c": "C15"
+     },
+     "k": "direccion"
+    },
+    {
+     "e": "Barrio",
+     "b": "Información general",
+     "d": {
+      "c": "Y15"
+     },
+     "k": "barrio"
+    },
+    {
+     "e": "Teléfonos",
+     "b": "Información general",
+     "d": {
+      "c": "AH15"
+     },
+     "k": "telefono_fijo"
+    },
+    {
+     "e": "Página web",
+     "b": "Información general",
+     "d": {
+      "c": "C16"
+     },
+     "k": "pagina_web"
+    },
+    {
+     "e": "Ciudad",
+     "b": "Información general",
+     "d": {
+      "c": "X16"
+     },
+     "k": "ciudad"
+    },
+    {
+     "e": "Departamento",
+     "b": "Información general",
+     "d": {
+      "c": "AH16"
+     },
+     "k": "departamento"
+    },
+    {
+     "e": "E-mail factura electrónica",
+     "b": "Información general",
+     "d": {
+      "c": "C17"
+     },
+     "k": "email_fe"
+    },
+    {
+     "e": "Contacto factura electrónica",
+     "b": "Información general",
+     "d": {
+      "c": "X17"
+     },
+     "k": "contacto_fe"
+    },
+    {
+     "e": "Celular o WhatsApp factura electrónica",
+     "b": "Información general",
+     "d": {
+      "c": "AH17"
+     },
+     "k": "cel_fe"
+    },
+    {
+     "e": "E-mail cartera",
+     "b": "Información general",
+     "d": {
+      "c": "C19"
+     },
+     "k": "email_cartera"
+    },
+    {
+     "e": "Contacto cartera",
+     "b": "Información general",
+     "d": {
+      "c": "X19"
+     },
+     "k": "contacto_cartera"
+    },
+    {
+     "e": "Celular o WhatsApp cartera",
+     "b": "Información general",
+     "d": {
+      "c": "AH19"
+     },
+     "k": "cel_cartera"
+    },
+    {
+     "e": "E-mail compras",
+     "b": "Información general",
+     "d": {
+      "c": "C20"
+     },
+     "k": "email_compras"
+    },
+    {
+     "e": "Contacto compras",
+     "b": "Información general",
+     "d": {
+      "c": "X20"
+     },
+     "k": "contacto_compras"
+    },
+    {
+     "e": "Celular o WhatsApp compras",
+     "b": "Información general",
+     "d": {
+      "c": "AH20"
+     },
+     "k": "cel_compras"
+    },
+    {
+     "e": "E-mail almacén",
+     "b": "Información general",
+     "d": {
+      "c": "C21"
+     },
+     "k": "email_almacen"
+    },
+    {
+     "e": "Contacto almacén",
+     "b": "Información general",
+     "d": {
+      "c": "X21"
+     },
+     "k": "contacto_almacen"
+    },
+    {
+     "e": "Celular o WhatsApp almacén",
+     "b": "Información general",
+     "d": {
+      "c": "AH21"
+     },
+     "k": "cel_almacen"
+    },
+    {
+     "e": "Contribuyente ICA: SI",
+     "b": "Información tributaria",
+     "d": {
+      "c": "Z24"
+     },
+     "k": "contrib_ica",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Contribuyente ICA: NO",
+     "b": "Información tributaria",
+     "d": {
+      "c": "AC24"
+     },
+     "k": "contrib_ica",
+     "t": "marca",
+     "m": "NO"
+    },
+    {
+     "e": "Régimen común",
+     "b": "Información tributaria",
+     "d": {
+      "c": "B26"
+     },
+     "k": "regimen",
+     "t": "marca",
+     "m": "Común"
+    },
+    {
+     "e": "Régimen simplificado",
+     "b": "Información tributaria",
+     "d": {
+      "c": "B28"
+     },
+     "k": "regimen",
+     "t": "marca",
+     "m": "Simplificado"
+    },
+    {
+     "e": "Empresa jurídica",
+     "b": "Información tributaria",
+     "d": {
+      "c": "F26"
+     },
+     "k": "tipo_persona",
+     "t": "marca",
+     "m": "Jurídica"
+    },
+    {
+     "e": "Empresa natural",
+     "b": "Información tributaria",
+     "d": {
+      "c": "F28"
+     },
+     "k": "tipo_persona",
+     "t": "marca",
+     "m": "Natural"
+    },
+    {
+     "e": "Retenedor de renta",
+     "b": "Información tributaria",
+     "d": {
+      "c": "J26"
+     },
+     "k": "ret_renta",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Retenedor de IVA",
+     "b": "Información tributaria",
+     "d": {
+      "c": "J28"
+     },
+     "k": "ret_iva",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Retenedor de ICA",
+     "b": "Información tributaria",
+     "d": {
+      "c": "J30"
+     },
+     "k": "ret_ica",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "ICA",
+     "b": "Información tributaria",
+     "d": {
+      "c": "P26"
+     },
+     "k": "contrib_ica",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Municipio",
+     "b": "Información tributaria",
+     "d": {
+      "c": "V26"
+     },
+     "k": "ica_municipio"
+    },
+    {
+     "e": "Código",
+     "b": "Información tributaria",
+     "d": {
+      "c": "P28"
+     },
+     "k": "ica_codigo"
+    },
+    {
+     "e": "Tarifa",
+     "b": "Información tributaria",
+     "d": {
+      "c": "P30"
+     },
+     "k": "ica_tarifa"
+    },
+    {
+     "e": "Autorretenedores renta: resolución N°",
+     "b": "Información tributaria",
+     "d": {
+      "c": "U31"
+     },
+     "k": "autoret_resolucion"
+    },
+    {
+     "e": "Recibo factura electrónica: celular",
+     "b": "Información tributaria",
+     "d": {
+      "c": "AF26"
+     },
+     "k": "fe_recibo_celular"
+    },
+    {
+     "e": "Recibo factura electrónica: nombre",
+     "b": "Información tributaria",
+     "d": {
+      "c": "AF28"
+     },
+     "k": "fe_recibo_nombre"
+    },
+    {
+     "e": "Recibo factura electrónica: dirección",
+     "b": "Información tributaria",
+     "d": {
+      "c": "AF29"
+     },
+     "k": "fe_recibo_direccion"
+    },
+    {
+     "e": "Referencia 1: empresa",
+     "b": "Referencias comerciales",
+     "d": {
+      "c": "A36"
+     },
+     "k": "ref1_empresa"
+    },
+    {
+     "e": "Referencia 1: teléfono",
+     "b": "Referencias comerciales",
+     "d": {
+      "c": "P36"
+     },
+     "k": "ref1_tel"
+    },
+    {
+     "e": "Referencia 1: e-mail",
+     "b": "Referencias comerciales",
+     "d": {
+      "c": "AA36"
+     },
+     "k": "ref1_email"
+    },
+    {
+     "e": "Referencia 2: empresa",
+     "b": "Referencias comerciales",
+     "d": {
+      "c": "A38"
+     },
+     "k": "ref2_empresa"
+    },
+    {
+     "e": "Referencia 2: teléfono",
+     "b": "Referencias comerciales",
+     "d": {
+      "c": "P38"
+     },
+     "k": "ref2_tel"
+    },
+    {
+     "e": "Referencia 2: e-mail",
+     "b": "Referencias comerciales",
+     "d": {
+      "c": "AA38"
+     },
+     "k": "ref2_email"
+    },
+    {
+     "e": "Entidad",
+     "b": "Referencia bancaria",
+     "d": {
+      "c": "A44"
+     },
+     "k": "banco"
+    },
+    {
+     "e": "Número de cuenta",
+     "b": "Referencia bancaria",
+     "d": {
+      "c": "S44"
+     },
+     "k": "banco_cuenta"
+    },
+    {
+     "e": "Teléfono",
+     "b": "Referencia bancaria",
+     "d": {
+      "c": "AF44"
+     },
+     "k": "banco_telefono"
+    },
+    {
+     "e": "Ciudad",
+     "b": "Referencia bancaria",
+     "d": {
+      "c": "AK44"
+     },
+     "k": "banco_ciudad"
+    },
+    {
+     "e": "Gestión de calidad: SI",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "G47"
+     },
+     "k": "sg_calidad",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Gestión de calidad: NO",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "K47"
+     },
+     "k": "sg_calidad",
+     "t": "marca",
+     "m": "NO"
+    },
+    {
+     "e": "SST: SI",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "AC47"
+     },
+     "k": "sg_sst",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "SST: NO",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "AE47"
+     },
+     "k": "sg_sst",
+     "t": "marca",
+     "m": "NO"
+    },
+    {
+     "e": "Porcentaje de cumplimiento",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "AL47"
+     },
+     "k": "sg_sst_pct"
+    },
+    {
+     "e": "Gestión ambiental: SI",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "G48"
+     },
+     "k": "sg_ambiental",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Gestión ambiental: NO",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "K48"
+     },
+     "k": "sg_ambiental",
+     "t": "marca",
+     "m": "NO"
+    },
+    {
+     "e": "Seguridad vial: SI",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "Z48"
+     },
+     "k": "sg_pesv",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Seguridad vial: NO",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "AB48"
+     },
+     "k": "sg_pesv",
+     "t": "marca",
+     "m": "NO"
+    },
+    {
+     "e": "Otros",
+     "b": "Sistemas de gestión",
+     "d": {
+      "c": "A50"
+     },
+     "k": "sg_otros"
+    },
+    {
+     "e": "Firma del representante legal",
+     "b": "Firma",
+     "d": {
+      "c": "A54"
+     },
+     "t": "omitir"
+    },
+    {
+     "e": "Fecha recibido: año",
+     "b": "Firma",
+     "d": {
+      "c": "AF55"
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "anio"
+    },
+    {
+     "e": "Fecha recibido: mes",
+     "b": "Firma",
+     "d": {
+      "c": "AI55"
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "mes"
+    },
+    {
+     "e": "Fecha recibido: día",
+     "b": "Firma",
+     "d": {
+      "c": "AL55"
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "dia"
+    },
+    {
+     "e": "Espacio exclusivo para CALDERAS DEMO S.A.S.",
+     "b": "Uso del cliente",
+     "d": {
+      "c": "E67"
+     },
+     "t": "omitir"
+    },
+    {
+     "e": "Nombre",
+     "b": "Autorización de datos personales",
+     "d": {
+      "c": "B91"
+     },
+     "k": "rl_nombre"
+    },
+    {
+     "e": "Firma",
+     "b": "Autorización de datos personales",
+     "d": {
+      "c": "B92"
+     },
+     "t": "omitir"
+    },
+    {
+     "e": "Identificación No.",
+     "b": "Autorización de datos personales",
+     "d": {
+      "c": "C93"
+     },
+     "k": "rl_cedula"
+    },
+    {
+     "e": "Fecha",
+     "b": "Autorización de datos personales",
+     "d": {
+      "c": "B94"
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "fecha"
+    },
+    {
+     "e": "Empresa y correo electrónico",
+     "b": "Autorización de datos personales",
+     "d": {
+      "c": "A95"
+     },
+     "t": "plantilla",
+     "p": "Empresa  {razon_social}    Correo electrónico {rl_email}"
+    }
+   ]
+  },
+  {
+   "id": "aceros_demo_for_prv_002",
+   "cliente": "aceros_demo",
+   "nombre": "Aceros Demo · Creación de clientes y proveedores (FOR PRV 002)",
+   "tipo": "pdf",
+   "firma": [
+    "FOR PRV 002",
+    "Creación de Clientes y Proveedores"
+   ],
+   "campos": [
+    {
+     "e": "Fecha de solicitud: día",
+     "b": "Encabezado",
+     "d": {
+      "p": 1,
+      "x": 113,
+      "y": 701.8,
+      "s": 7
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "dia"
+    },
+    {
+     "e": "Fecha de solicitud: mes",
+     "b": "Encabezado",
+     "d": {
+      "p": 1,
+      "x": 153,
+      "y": 701.8,
+      "s": 7
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "mes"
+    },
+    {
+     "e": "Fecha de solicitud: año",
+     "b": "Encabezado",
+     "d": {
+      "p": 1,
+      "x": 196,
+      "y": 701.8,
+      "s": 7
+     },
+     "k": "fecha_diligenciamiento",
+     "f": "anio"
+    },
+    {
+     "e": "Nombre o razón social",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 30,
+      "y": 671.2,
+      "s": 7,
+      "w": 195
+     },
+     "k": "razon_social"
+    },
+    {
+     "e": "Sigla",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 233,
+      "y": 672.5,
+      "s": 7,
+      "w": 110
+     },
+     "k": "sigla"
+    },
+    {
+     "e": "Cédula / NIT",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 351,
+      "y": 671.2,
+      "s": 7,
+      "w": 62
+     },
+     "k": "nit"
+    },
+    {
+     "e": "Ciudad",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 418,
+      "y": 671.2,
+      "s": 7,
+      "w": 72
+     },
+     "k": "ciudad"
+    },
+    {
+     "e": "Departamento",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 496,
+      "y": 672.5,
+      "s": 7,
+      "w": 82
+     },
+     "k": "departamento"
+    },
+    {
+     "e": "Dirección",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 28,
+      "y": 652,
+      "s": 6,
+      "w": 120
+     },
+     "k": "direccion"
+    },
+    {
+     "e": "Teléfono fijo",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 153,
+      "y": 652,
+      "s": 6,
+      "w": 62
+     },
+     "k": "telefono_fijo"
+    },
+    {
+     "e": "Celular",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 220,
+      "y": 652,
+      "s": 6,
+      "w": 95
+     },
+     "k": "celular"
+    },
+    {
+     "e": "E-mail para envío de facturación electrónica",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 320,
+      "y": 651,
+      "s": 6,
+      "w": 150
+     },
+     "k": "email_fe"
+    },
+    {
+     "e": "Página web",
+     "b": "I. Información general",
+     "d": {
+      "p": 1,
+      "x": 474,
+      "y": 651,
+      "s": 6,
+      "w": 110
+     },
+     "k": "pagina_web"
+    },
+    {
+     "e": "Nombres y apellidos",
+     "b": "II. Representante legal",
+     "d": {
+      "p": 1,
+      "x": 28,
+      "y": 620.6,
+      "s": 6,
+      "w": 122
+     },
+     "k": "rl_nombre"
+    },
+    {
+     "e": "Cédula",
+     "b": "II. Representante legal",
+     "d": {
+      "p": 1,
+      "x": 156,
+      "y": 620.6,
+      "s": 6,
+      "w": 78
+     },
+     "k": "rl_cedula"
+    },
+    {
+     "e": "E-mail",
+     "b": "II. Representante legal",
+     "d": {
+      "p": 1,
+      "x": 239,
+      "y": 620.6,
+      "s": 6,
+      "w": 136
+     },
+     "k": "rl_email"
+    },
+    {
+     "e": "Teléfono",
+     "b": "II. Representante legal",
+     "d": {
+      "p": 1,
+      "x": 381,
+      "y": 620.6,
+      "s": 6,
+      "w": 56
+     },
+     "k": "rl_telefono"
+    },
+    {
+     "e": "Celular",
+     "b": "II. Representante legal",
+     "d": {
+      "p": 1,
+      "x": 441,
+      "y": 620.6,
+      "s": 6,
+      "w": 68
+     },
+     "k": "rl_celular"
+    },
+    {
+     "e": "Nombres y apellidos",
+     "b": "III. Representante legal suplente",
+     "d": {
+      "p": 1,
+      "x": 28,
+      "y": 588.5,
+      "s": 6,
+      "w": 122
+     },
+     "k": "rls_nombre"
+    },
+    {
+     "e": "Cédula",
+     "b": "III. Representante legal suplente",
+     "d": {
+      "p": 1,
+      "x": 156,
+      "y": 588.5,
+      "s": 6,
+      "w": 78
+     },
+     "k": "rls_cedula"
+    },
+    {
+     "e": "E-mail",
+     "b": "III. Representante legal suplente",
+     "d": {
+      "p": 1,
+      "x": 239,
+      "y": 588.5,
+      "s": 6,
+      "w": 136
+     },
+     "k": "rls_email"
+    },
+    {
+     "e": "Teléfono",
+     "b": "III. Representante legal suplente",
+     "d": {
+      "p": 1,
+      "x": 381,
+      "y": 588.5,
+      "s": 6,
+      "w": 56
+     },
+     "k": "rls_telefono"
+    },
+    {
+     "e": "Celular",
+     "b": "III. Representante legal suplente",
+     "d": {
+      "p": 1,
+      "x": 441,
+      "y": 588.5,
+      "s": 6,
+      "w": 68
+     },
+     "k": "rls_celular"
+    },
+    {
+     "e": "Contacto 1: cargo",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 29,
+      "y": 554.6,
+      "s": 6,
+      "w": 98
+     },
+     "k": "c1_cargo"
+    },
+    {
+     "e": "Contacto 1: nombre",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 134,
+      "y": 554.6,
+      "s": 6,
+      "w": 150
+     },
+     "k": "c1_nombre"
+    },
+    {
+     "e": "Contacto 1: teléfono/extensión",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 290,
+      "y": 554.6,
+      "s": 6,
+      "w": 86
+     },
+     "k": "c1_tel"
+    },
+    {
+     "e": "Contacto 1: celular",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 382,
+      "y": 554.6,
+      "s": 6,
+      "w": 72
+     },
+     "k": "c1_cel"
+    },
+    {
+     "e": "Contacto 1: e-mail",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 458,
+      "y": 554.6,
+      "s": 6,
+      "w": 120
+     },
+     "k": "c1_email"
+    },
+    {
+     "e": "Contacto 2: cargo",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 29,
+      "y": 543.3,
+      "s": 6,
+      "w": 98
+     },
+     "k": "c2_cargo"
+    },
+    {
+     "e": "Contacto 2: nombre",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 134,
+      "y": 543.3,
+      "s": 6,
+      "w": 150
+     },
+     "k": "c2_nombre"
+    },
+    {
+     "e": "Contacto 2: teléfono/extensión",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 290,
+      "y": 543.3,
+      "s": 6,
+      "w": 86
+     },
+     "k": "c2_tel"
+    },
+    {
+     "e": "Contacto 2: celular",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 382,
+      "y": 543.3,
+      "s": 6,
+      "w": 72
+     },
+     "k": "c2_cel"
+    },
+    {
+     "e": "Contacto 2: e-mail",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 458,
+      "y": 543.3,
+      "s": 6,
+      "w": 120
+     },
+     "k": "c2_email"
+    },
+    {
+     "e": "Contacto 3: cargo",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 29,
+      "y": 532.4,
+      "s": 6,
+      "w": 98
+     },
+     "k": "c3_cargo"
+    },
+    {
+     "e": "Contacto 3: nombre",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 134,
+      "y": 532.4,
+      "s": 6,
+      "w": 150
+     },
+     "k": "c3_nombre"
+    },
+    {
+     "e": "Contacto 3: teléfono/extensión",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 290,
+      "y": 532.4,
+      "s": 6,
+      "w": 86
+     },
+     "k": "c3_tel"
+    },
+    {
+     "e": "Contacto 3: celular",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 382,
+      "y": 532.4,
+      "s": 6,
+      "w": 72
+     },
+     "k": "c3_cel"
+    },
+    {
+     "e": "Contacto 3: e-mail",
+     "b": "IV. Información de contactos",
+     "d": {
+      "p": 1,
+      "x": 458,
+      "y": 532.4,
+      "s": 6,
+      "w": 120
+     },
+     "k": "c3_email"
+    },
+    {
+     "e": "Descripción de la actividad económica",
+     "b": "V. Actividad económica",
+     "d": {
+      "p": 1,
+      "x": 137,
+      "y": 436.6,
+      "s": 6,
+      "w": 390
+     },
+     "k": "actividad_desc"
+    },
+    {
+     "e": "Código CIIU",
+     "b": "V. Actividad económica",
+     "d": {
+      "p": 1,
+      "x": 538.3,
+      "y": 436.6,
+      "s": 6
+     },
+     "k": "ciiu",
+     "f": "espaciado",
+     "paso": 9.3
+    },
+    {
+     "e": "Referencia 1: empresa",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 33,
+      "y": 405.8,
+      "s": 6,
+      "w": 235
+     },
+     "k": "ref1_empresa"
+    },
+    {
+     "e": "Referencia 1: contacto",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 276,
+      "y": 405.8,
+      "s": 6,
+      "w": 175
+     },
+     "k": "ref1_contacto"
+    },
+    {
+     "e": "Referencia 1: teléfono",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 459,
+      "y": 405.8,
+      "s": 6,
+      "w": 118
+     },
+     "k": "ref1_tel"
+    },
+    {
+     "e": "Referencia 2: empresa",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 33,
+      "y": 394.2,
+      "s": 6,
+      "w": 235
+     },
+     "k": "ref2_empresa"
+    },
+    {
+     "e": "Referencia 2: contacto",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 276,
+      "y": 394.2,
+      "s": 6,
+      "w": 175
+     },
+     "k": "ref2_contacto"
+    },
+    {
+     "e": "Referencia 2: teléfono",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 459,
+      "y": 394.2,
+      "s": 6,
+      "w": 118
+     },
+     "k": "ref2_tel"
+    },
+    {
+     "e": "Referencia 3: empresa",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 33,
+      "y": 383,
+      "s": 6,
+      "w": 235
+     },
+     "k": "ref3_empresa"
+    },
+    {
+     "e": "Referencia 3: contacto",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 276,
+      "y": 383,
+      "s": 6,
+      "w": 175
+     },
+     "k": "ref3_contacto"
+    },
+    {
+     "e": "Referencia 3: teléfono",
+     "b": "VI. Referencias comerciales",
+     "d": {
+      "p": 1,
+      "x": 459,
+      "y": 383,
+      "s": 6,
+      "w": 118
+     },
+     "k": "ref3_tel"
+    },
+    {
+     "e": "Nombre del banco",
+     "b": "VII. Información bancaria",
+     "d": {
+      "p": 1,
+      "x": 32,
+      "y": 358.2,
+      "s": 6,
+      "w": 195
+     },
+     "k": "banco"
+    },
+    {
+     "e": "Sucursal",
+     "b": "VII. Información bancaria",
+     "d": {
+      "p": 1,
+      "x": 238,
+      "y": 358.2,
+      "s": 6,
+      "w": 95
+     },
+     "k": "banco_sucursal"
+    },
+    {
+     "e": "Cuenta de ahorros",
+     "b": "VII. Información bancaria",
+     "d": {
+      "p": 1,
+      "x": 394,
+      "y": 366,
+      "s": 6
+     },
+     "k": "banco_tipo_cuenta",
+     "t": "marca",
+     "m": "Ahorros"
+    },
+    {
+     "e": "Cuenta corriente",
+     "b": "VII. Información bancaria",
+     "d": {
+      "p": 1,
+      "x": 394,
+      "y": 358.4,
+      "s": 6
+     },
+     "k": "banco_tipo_cuenta",
+     "t": "marca",
+     "m": "Corriente"
+    },
+    {
+     "e": "Número de cuenta",
+     "b": "VII. Información bancaria",
+     "d": {
+      "p": 1,
+      "x": 415,
+      "y": 358.2,
+      "s": 6,
+      "w": 160
+     },
+     "k": "banco_cuenta"
+    },
+    {
+     "e": "Local propio",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 226,
+      "y": 340.5,
+      "s": 6
+     },
+     "k": "local_tenencia",
+     "t": "marca",
+     "m": "Propio"
+    },
+    {
+     "e": "Local alquilado",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 322,
+      "y": 340.5,
+      "s": 6
+     },
+     "k": "local_tenencia",
+     "t": "marca",
+     "m": "Alquilado"
+    },
+    {
+     "e": "Nombre del arrendatario",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 415,
+      "y": 340.5,
+      "s": 6,
+      "w": 160
+     },
+     "k": "arrendador_nombre"
+    },
+    {
+     "e": "Teléfono del arrendatario",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 415,
+      "y": 331,
+      "s": 6,
+      "w": 160
+     },
+     "k": "arrendador_tel"
+    },
+    {
+     "e": "Número de empleados",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 110,
+      "y": 321,
+      "s": 6,
+      "w": 38
+     },
+     "k": "num_empleados"
+    },
+    {
+     "e": "Se le vende a: mayoristas",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 295,
+      "y": 321,
+      "s": 6
+     },
+     "k": "vende_a",
+     "t": "marca",
+     "m": "Mayoristas"
+    },
+    {
+     "e": "Se le vende a: minoristas",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 295,
+      "y": 311.4,
+      "s": 6
+     },
+     "k": "vende_a",
+     "t": "marca",
+     "m": "Minoristas"
+    },
+    {
+     "e": "Se le vende a: usuario final",
+     "b": "VIII. Propiedad",
+     "d": {
+      "p": 1,
+      "x": 295,
+      "y": 301.8,
+      "s": 6
+     },
+     "k": "vende_a",
+     "t": "marca",
+     "m": "Usuario Final"
+    },
+    {
+     "e": "Contacto para la recepción de la facturación",
+     "b": "X. Información para facturación",
+     "d": {
+      "p": 1,
+      "x": 132,
+      "y": 268,
+      "s": 6,
+      "w": 170
+     },
+     "k": "fact_contacto"
+    },
+    {
+     "e": "Correo para recepción de facturación",
+     "b": "X. Información para facturación",
+     "d": {
+      "p": 1,
+      "x": 132,
+      "y": 248.2,
+      "s": 6,
+      "w": 170
+     },
+     "k": "fact_correo"
+    },
+    {
+     "e": "Día máximo de facturación",
+     "b": "X. Información para facturación",
+     "d": {
+      "p": 1,
+      "x": 447,
+      "y": 272.5,
+      "s": 6,
+      "w": 24
+     },
+     "k": "fact_dia_max"
+    },
+    {
+     "e": "Condiciones de pago: contado",
+     "b": "X. Información para facturación",
+     "d": {
+      "p": 1,
+      "x": 447.5,
+      "y": 252.8,
+      "s": 6
+     },
+     "k": "cond_pago",
+     "t": "marca",
+     "m": "Contado"
+    },
+    {
+     "e": "Condiciones de pago: crédito",
+     "b": "X. Información para facturación",
+     "d": {
+      "p": 1,
+      "x": 447.5,
+      "y": 235.2,
+      "s": 6
+     },
+     "k": "cond_pago",
+     "t": "marca",
+     "m": "Crédito"
+    },
+    {
+     "e": "Cupo asignado",
+     "b": "X. Información para facturación",
+     "d": {
+      "p": 1,
+      "x": 132,
+      "y": 232,
+      "s": 6
+     },
+     "t": "omitir"
+    },
+    {
+     "e": "Autoriza tratamiento de datos: SI",
+     "b": "XI. Autorización tratamiento de datos",
+     "d": {
+      "p": 1,
+      "x": 207,
+      "y": 137,
+      "s": 6
+     },
+     "k": "autoriza_datos",
+     "t": "marca",
+     "m": "SI"
+    },
+    {
+     "e": "Autoriza tratamiento de datos: NO",
+     "b": "XI. Autorización tratamiento de datos",
+     "d": {
+      "p": 1,
+      "x": 286,
+      "y": 137,
+      "s": 6
+     },
+     "k": "autoriza_datos",
+     "t": "marca",
+     "m": "NO"
+    },
+    {
+     "e": "Yo (representante legal)",
+     "b": "XII. Declaración de origen de fondos",
+     "d": {
+      "p": 1,
+      "x": 36,
+      "y": 108.2,
+      "s": 6,
+      "w": 88
+     },
+     "k": "rl_nombre"
+    },
+    {
+     "e": "con CC",
+     "b": "XII. Declaración de origen de fondos",
+     "d": {
+      "p": 1,
+      "x": 152,
+      "y": 108.2,
+      "s": 6,
+      "w": 40
+     },
+     "k": "rl_cedula"
+    },
+    {
+     "e": "de (ciudad de expedición)",
+     "b": "XII. Declaración de origen de fondos",
+     "d": {
+      "p": 1,
+      "x": 207,
+      "y": 108.2,
+      "s": 6,
+      "w": 38
+     },
+     "k": "rl_ciudad_exp"
+    },
+    {
+     "e": "Representante legal de",
+     "b": "XII. Declaración de origen de fondos",
+     "d": {
+      "p": 1,
+      "x": 380,
+      "y": 108.2,
+      "s": 6,
+      "w": 128
+     },
+     "k": "razon_social"
+    },
+    {
+     "e": "NIT",
+     "b": "XII. Declaración de origen de fondos",
+     "d": {
+      "p": 1,
+      "x": 27,
+      "y": 100.6,
+      "s": 6,
+      "w": 66
+     },
+     "k": "nit"
+    },
+    {
+     "e": "Fuentes de los recursos",
+     "b": "XII. Declaración de origen de fondos",
+     "d": {
+      "p": 1,
+      "x": 240,
+      "y": 86.2,
+      "s": 6,
+      "w": 330
+     },
+     "k": "origen_fondos"
+    },
+    {
+     "e": "Firma y huella del representante legal",
+     "b": "XIII. Firma y huella",
+     "d": {
+      "p": 2,
+      "x": 266,
+      "y": 730,
+      "s": 6
+     },
+     "t": "omitir"
+    }
+   ]
+  }
+ ]
+}
