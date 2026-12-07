@@ -86,7 +86,7 @@ Python 3.11 (pypdf, pdfplumber, reportlab) · Azure Functions · Microsoft Copil
 
 ## Autor
 
-**Gustavo Adolfo Puerta Villamarín** · Senior Data Scientist y Technical Product Owner · [github.com/GustavoAPuerta](https://github.com/GustavoAPuerta)
+**Gustavo Adolfo Puerta Villamarín** · Technical Product Owner · Ciencia de Datos e IA · [LinkedIn](https://www.linkedin.com/in/gustavopuerta) · [GitHub](https://github.com/GustavoAPuerta)
 
 Hice el producto de punta a punta: entendimiento del proceso con el área financiera, diseño funcional y de arquitectura, desarrollo (motor, portal, agente y flujos), pruebas, documentación de instalación y modelo de entrega.
 
