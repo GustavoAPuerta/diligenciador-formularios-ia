@@ -16,7 +16,7 @@ La IA lee la estructura de los formatos nuevos y orquesta la conversación del a
 | Frente | Controles |
 |---|---|
 | Ética y transparencia | Aviso de uso de IA registrado; la IA nunca recibe los valores del catálogo (minimización); revisión humana obligatoria de cada lectura nueva; confirmación expresa de las declaraciones en nombre de la empresa; procedencia de cada dato al descargar |
-| Trazabilidad | Huella SHA-256 de cada archivo entregado y verificador; historial con quién revisó, quién confirmó y con qué modelo se leyó; auditoría de solo agregar (SharePoint) o con cadena de huellas en la que nadie puede alterar los eventos de otra persona (Claude) |
+| Trazabilidad | Huella SHA-256 de cada archivo entregado y verificador; historial con quién revisó, quién confirmó y con qué modelo se leyó; auditoría de solo agregar (SharePoint) o con cadena de huellas y sellos mensuales en la que nadie puede alterar los eventos de otra persona y los borrados o cambios en los propios se detectan hasta el último sello (Claude) |
 | Privacidad | Consulta, informe y supresión de los datos de un titular (la auditoría guarda una huella de la consulta, nunca el dato); plazos de conservación y depuración automática de borradores y exportaciones |
 | Seguridad | Límites de tamaño y estructura de archivos (bombas zip, PDF enormes o protegidos); errores con referencia y sin detalles internos; dependencias fijas sin vulnerabilidades conocidas (pip-audit, npm audit); CSP estricta y sin servidores de terceros en el portal; ruta de IA con tokens de Entra ID validados (firma, emisor, audiencia, permiso) y límite de uso; defensa contra inyección de instrucciones; agencia de la IA acotada (las acciones sensibles se confirman con un clic de la persona) |
 
