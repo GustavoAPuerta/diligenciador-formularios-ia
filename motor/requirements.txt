@@ -1,4 +1,7 @@
-azure-functions
-pypdf>=4.0
-pdfplumber>=0.11
-reportlab>=4.0
+# Dependencias del motor con versión fija, revisadas con pip-audit (sin vulnerabilidades conocidas al 16/12/2026).
+# Dependabot propone las actualizaciones y la integración continua corre las pruebas y pip-audit antes de aceptarlas.
+azure-functions==2.4.0
+pypdf==7.4.0
+pdfplumber==0.11.11
+reportlab==5.1.3
+PyJWT[crypto]==2.15.1

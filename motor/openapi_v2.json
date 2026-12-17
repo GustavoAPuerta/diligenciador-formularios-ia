@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "Motor de formularios",
-    "version": "2.4",
-    "description": "Reconoce formularios Excel y PDF, indica qué campos faltan y los diligencia en su formato original."
+    "version": "2.8.0",
+    "description": "Reconoce formularios Excel y PDF, indica qué campos faltan y los diligencia en su formato original. Autenticación con clave de función (x-functions-key). Límites: archivo de 15 MB, PDF de 60 páginas, solicitud de 40 MB."
   },
   "host": "NOMBRE-DE-TU-FUNCION.azurewebsites.net",
   "basePath": "/api",
@@ -161,6 +161,10 @@
                 },
                 "completos": {
                   "type": "integer"
+                },
+                "sha256": {
+                  "type": "string",
+                  "description": "Huella SHA-256 del archivo devuelto"
                 }
               }
             }
