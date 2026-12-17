@@ -4,7 +4,7 @@ El código de este repositorio es propietario y se publica solo para consulta (v
 
 | Componente | Versión | Licencia |
 |---|---|---|
-| azure-functions | 2.4.0 | MIT |
+| azure-functions | 1.26.0 | MIT |
 | pypdf | 7.4.0 | BSD-3-Clause |
 | pdfplumber | 0.11.11 | MIT |
 | reportlab | 5.1.3 | BSD |

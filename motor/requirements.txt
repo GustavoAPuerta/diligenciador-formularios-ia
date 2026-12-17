@@ -1,6 +1,8 @@
-# Dependencias del motor con versión fija, revisadas con pip-audit (sin vulnerabilidades conocidas al 16/12/2026).
-# Dependabot propone las actualizaciones y la integración continua corre las pruebas y pip-audit antes de aceptarlas.
-azure-functions==2.4.0
+# Dependencias del motor con versión fija, revisadas con pip-audit en Python 3.11 (sin vulnerabilidades conocidas al 17/12/2026).
+# El motor corre en Python 3.11 (Azure Functions, Flex Consumption): azure-functions 2.x exige Python 3.13, así que se queda en 1.x
+# hasta migrar la aplicación de funciones. Dependabot propone las actualizaciones y la integración continua (Python 3.11) corre
+# las pruebas y pip-audit antes de aceptarlas.
+azure-functions==1.26.0
 pypdf==7.4.0
 pdfplumber==0.11.11
 reportlab==5.1.3

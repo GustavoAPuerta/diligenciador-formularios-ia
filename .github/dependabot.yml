@@ -4,6 +4,10 @@ updates:
     directory: /motor
     schedule:
       interval: weekly
+    ignore:
+      # azure-functions 2.x exige Python 3.13 y el motor corre en Python 3.11: se actualiza junto con la aplicación de funciones.
+      - dependency-name: azure-functions
+        versions: [">=2"]
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
