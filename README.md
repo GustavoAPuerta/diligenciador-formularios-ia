@@ -37,7 +37,7 @@ Cada cliente pide sus propios formularios de proveedor, cada uno con un diseño 
 
 ![Formato en blanco y diligenciado](docs/capturas/5_formulario_antes_despues.png)
 
-## Seguridad, privacidad e IA responsable (versión 2.8)
+## Seguridad, privacidad e IA responsable (versión 2.8.1)
 
 Pensado para venderse a empresas, el producto pasó por un análisis de cumplimiento legal (Ley 1581 de 2012 y Circular 002 de 2024 de la SIC sobre IA y datos personales), de transparencia (artículo 50 del reglamento europeo de IA), de trazabilidad y de seguridad (ISO/IEC 27001, OWASP para aplicaciones con LLM). Resumen en [`docs/seguridad_y_privacidad.md`](docs/seguridad_y_privacidad.md).
 
@@ -45,7 +45,8 @@ Pensado para venderse a empresas, el producto pasó por un análisis de cumplimi
 |---|---|
 | ![Confirmación de declaraciones](docs/capturas/6_declaraciones.png) **Supervisión humana:** las declaraciones en nombre de la empresa (origen de fondos, autorizaciones) solo pasan a la versión final si una persona las confirma; queda registrado quién. | ![Auditoría con verificación de integridad](docs/capturas/7_auditoria.png) **Trazabilidad:** auditoría con cadena de huellas SHA-256 y verificador que comprueba si un archivo es exactamente el que entregó la herramienta. |
 
-- **La IA no recibe ni inventa los datos:** solo ubica las casillas de los formatos nuevos; sus lecturas las revisa un administrador antes de una versión final. El documento se trata como dato, no como instrucciones (defensa contra inyección de instrucciones).
+- **La IA no recibe ni inventa los datos:** solo ubica las casillas de los formatos nuevos; sus lecturas las revisa un administrador antes de una versión final, y solo los administradores pueden crear formatos o marcarlos como revisados. El documento se trata como dato, no como instrucciones (defensa contra inyección de instrucciones).
+- **Calidad de la IA medida, sin experimentar con usuarios:** cada revisión mide la exactitud de la lectura de la IA (qué tanto dejó igual el administrador) y la herramienta muestra la mediana. Antes de cambiar de modelo o de prompt se compara contra formatos de referencia. No se usa A/B testing: los controles de cumplimiento son iguales para todos y el volumen de un cliente no da para un experimento.
 - **Transparencia:** aviso de uso de IA al primer ingreso, con registro ([captura](docs/capturas/8_aviso_ia.png)).
 - **Privacidad:** consulta y supresión de los datos de un titular, plazos de conservación y depuración automática.
 - **Seguridad:** límites de archivos (incluidas «bombas zip»), errores sin detalles internos, dependencias sin vulnerabilidades conocidas, política de seguridad de contenido estricta y tokens de Entra ID en la ruta de IA.
@@ -65,11 +66,11 @@ Pensado para venderse a empresas, el producto pasó por un análisis de cumplimi
 ## Decisiones de diseño
 
 - **La IA solo donde aporta.** Lee los formatos nuevos y orquesta la conversación. Reconocer, cruzar, validar y escribir lo hace código determinista: es más barato, auditable y repetible.
-- **Flujos delgados, motor probado.** La lógica de negocio vive en el motor: 22 rutas de API, cubiertas por 54 comprobaciones automáticas, más 45 de seguridad e IA responsable. Los flujos solo leen SharePoint, llaman al motor y guardan el resultado. Por eso se pueden construir con recetas de copiar y pegar.
+- **Flujos delgados, motor probado.** La lógica de negocio vive en el motor: 22 rutas de API, cubiertas por 55 comprobaciones automáticas, más 45 de seguridad e IA responsable. Los flujos solo leen SharePoint, llaman al motor y guardan el resultado. Por eso se pueden construir con recetas de copiar y pegar.
 - **Una aplicación, dos plataformas.** La misma interfaz corre en Claude y en Microsoft 365; un adaptador traduce el almacenamiento a Microsoft Graph, Entra ID y Outlook.
 - **Los datos no salen del cliente.** Todo se instala en su tenant de Microsoft 365 y su suscripción de Azure.
 - **Validación en dos capas** (pantalla y servidor) y **auditoría** de los cambios hechos a mano en SharePoint, con valor anterior y nuevo.
-- **Instalable por un equipo de TI sin experiencia previa:** guía paso a paso de 59 páginas (incluye los controles de producción), scripts para Azure Cloud Shell, 27 pruebas de punta a punta y acta de instalación.
+- **Instalable por un equipo de TI sin experiencia previa:** guía paso a paso de 60 páginas (incluye los controles de producción), scripts para Azure Cloud Shell, 27 pruebas de punta a punta y acta de instalación.
 
 ## Qué hay en este repositorio
 
@@ -79,7 +80,7 @@ Pensado para venderse a empresas, el producto pasó por un análisis de cumplimi
 | `motor/flujos_api.py` | API para los flujos: una ruta por operación con toda la lógica de negocio (rol, área, memoria por cliente, historial, escrituras) |
 | `motor/function_app.py` | API REST en Azure Functions |
 | `motor/seguridad.py` | Límites de archivos, errores sin detalles internos, huella SHA-256, detección de declaraciones y validación de tokens de Entra ID |
-| `motor/test_flujos_api.py` | 54 comprobaciones del ciclo completo con datos en el formato exacto del conector de SharePoint |
+| `motor/test_flujos_api.py` | 55 comprobaciones del ciclo completo con datos en el formato exacto del conector de SharePoint |
 | `motor/test_seguridad.py` | 45 comprobaciones de seguridad, IA responsable y trazabilidad |
 | `motor/semilla.*` | Catálogo y mapeos de ejemplo (empresa y clientes ficticios) |
 | `formularios_prueba/` | Dos formatos de ejemplo ficticios, en Excel y en PDF |
@@ -89,7 +90,7 @@ Pensado para venderse a empresas, el producto pasó por un análisis de cumplimi
 ```bash
 cd motor
 pip install -r requirements.txt
-python test_flujos_api.py      # 54 comprobaciones correctas
+python test_flujos_api.py      # 55 comprobaciones correctas
 python test_seguridad.py       # 45 comprobaciones correctas
 python pruebas.py ../formularios_prueba/FOR-PRV-001_en_blanco.xlsx ../formularios_prueba/FOR-PRV-002_en_blanco.pdf
 ```

@@ -25,7 +25,7 @@ import seguridad as S
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 log = logging.getLogger("diligenciador")
-VERSION = "2.8.0"
+VERSION = "2.8.1"
 CABECERAS = {"X-Content-Type-Options": "nosniff", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
 
 

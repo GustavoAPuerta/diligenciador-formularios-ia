@@ -75,6 +75,8 @@ ia = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lectura_ia_e
 r = F.interpretar({"respuesta": ia, "tipo": "xlsx", "nombre": "nuevo.xlsx", "id_archivo": 8, "campos": CAMPOS, "bloques": BLOQUES, "clientes": CLIENTES, "usuario": ADMIN})
 chk(not r["crear_cliente"] and r["crear_plantilla"][0]["ClienteClave"] == "calderas_demo", "reconoce al cliente existente por NIT (sin crear otro)")
 chk(len(r["crear_campos"]) == 2 and r["crear_bloque"] and r["eventos"][0]["Evento"] == "lectura", "crea 2 campos nuevos, el bloque «otros» y el evento de lectura")
+ex = json.loads(r["crear_plantilla"][0]["Extra"])
+chk(ex["lecturaIA"] == json.loads(r["crear_plantilla"][0]["CamposJson"]) and ex["leidaIA"] and r["crear_plantilla"][0]["Revisada"] is False, "conserva la lectura original de la IA (Extra) para medir su exactitud al revisarla")
 r2 = F.interpretar({"respuesta": ia.replace("CALDERAS DEMO S.A.S.|800.218.959-7", "Nuevo Cliente SAS|900111222"), "tipo": "xlsx", "nombre": "nuevo.xlsx", "id_archivo": 8,
                     "campos": CAMPOS, "bloques": BLOQUES, "clientes": CLIENTES, "usuario": ADMIN})
 chk(r2["crear_cliente"] and r2["crear_cliente"][0]["Clave"] == "nuevo_cliente_sas", "crea el cliente nuevo cuando no existe")

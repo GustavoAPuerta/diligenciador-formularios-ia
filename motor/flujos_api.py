@@ -354,7 +354,9 @@ def interpretar(b: dict) -> dict:
     nombre_pl = r["nombre"] or nombre.rsplit(".", 1)[0]
     clave_pl = _slug_unico(nombre_pl, set())[:60] + "_" + ahora()[:19].replace("-", "").replace(":", "").replace("T", "")
     crear_pl = [{"Title": nombre_pl[:255], "Clave": clave_pl, "Tipo": tipo, "Hoja": "", "ClienteClave": clave_cli,
-                 "FirmaJson": json.dumps(r["firma"], ensure_ascii=False), "CamposJson": json.dumps(r["campos"], ensure_ascii=False), "Revisada": False}]
+                 "FirmaJson": json.dumps(r["firma"], ensure_ascii=False), "CamposJson": json.dumps(r["campos"], ensure_ascii=False), "Revisada": False,
+                 # La lectura original de la IA se conserva para medir, al revisarla, cuánto quedó igual (exactitud de la lectura).
+                 "Extra": json.dumps({"leidaIA": ahora(), "lecturaIA": r["campos"]}, ensure_ascii=False)}]
     f = {"id": idf, "nombre": nombre, "cliente": nom_cli}
     det = f"Formato nuevo leído con IA: {len(r['campos'])} casillas y {len(crear_campos)} campo(s) nuevo(s). Un administrador debe revisar la lectura."
     return {"crear_cliente": crear_cliente, "crear_bloque": crear_bloque, "crear_campos": crear_campos, "crear_plantilla": crear_pl,
@@ -653,7 +655,7 @@ def diligenciar(b: dict) -> dict:
     if not borrador and not pl.get("revisada"):
         return {**nada, "respuesta": _resp(False, f"La lectura del formato «{pl['nombre']}» la hizo la IA y un administrador aún no la revisa. "
                                                   "Mientras tanto puedes pedir un borrador. El administrador la revisa en el portal (Configuración → Formatos reconocidos → "
-                                                  "Revisar lectura → Marcar como revisada) o marcando Revisada = Sí en DF_Plantillas.", {"lecturaRevisada": False})}
+                                                  "Revisar lectura → Guardar y marcar como revisada) o marcando Revisada = Sí en DF_Plantillas.", {"lecturaRevisada": False})}
     decl = _declaraciones(pl, campos, valores)
     tarjeta = _tarjeta_declaraciones(decl, f["nombre"]) if decl else None
     if decl and not borrador and not confirmado:

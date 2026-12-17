@@ -19,7 +19,7 @@ jobs:
           python-version: "3.11"
       - name: Instalar dependencias
         run: pip install -r motor/requirements.txt pip-audit
-      - name: Pruebas de la API para flujos (54)
+      - name: Pruebas de la API para flujos (55)
         working-directory: motor
         run: python test_flujos_api.py
       - name: Pruebas de seguridad, IA responsable y trazabilidad (45)
