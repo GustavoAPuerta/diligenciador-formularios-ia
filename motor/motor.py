@@ -26,7 +26,7 @@ import unicodedata
 import zipfile
 from xml.sax.saxutils import escape
 
-from seguridad import ErrorEntrada, validar_archivo
+from seguridad import ErrorEntrada, es_sensible, validar_archivo
 
 NA = "__NA__"  # valor "no aplica": cuenta como completo y no escribe nada
 
@@ -523,6 +523,7 @@ C|bloque del formulario|etiqueta del dato|clave|tipo|destino|marca|formato
 Reglas para las líneas C:
 - clave: la clave del catálogo que corresponde. Si ninguna corresponde, escribe NUEVO:nombre del campo:id del bloque del catálogo donde debería crearse. Usa la misma clave para datos repetidos.
 - tipo: texto, marca (casilla que se marca con X) u omitir (firmas, huellas, espacios de uso exclusivo de quien emite el formulario, listas de documentos a anexar).
+- Datos sensibles y de menores de edad: tipo omitir y clave vacía. Son los de salud, discapacidad, grupo sanguíneo o RH, huellas y otros datos biométricos, origen racial o étnico, orientación política, convicciones religiosas o filosóficas, afiliación sindical, vida u orientación sexual, y los de niños, niñas y adolescentes. Nunca propongas un campo NUEVO para ellos.
 - marca: solo para tipo marca, el valor del campo que hace que esa casilla se marque (por ejemplo SI, NO, Jurídica, Ahorros). Una línea por cada casilla.
 - formato: vacío; o fecha cuando el dato es una fecha en una sola casilla (si el formulario indica cómo escribirla, agrégalo así: fecha:AAAA-MM-DD o fecha:DD/MM/AA; si no lo indica escribe solo fecha y se usará DD/MM/AAAA); o dia, mes, anio cuando la fecha se pide en casillas separadas; o espaciado cuando cada carácter va en su casilla.
 - destino: {destino}
@@ -553,6 +554,10 @@ def interpretar_lectura(texto: str, tipo: str, campos: list[dict], bloques: list
             _, b, e, clave, t, dest, marca, fmt = p[:8]
             t = norm(t) if norm(t) in ("texto", "marca", "omitir") else "texto"
             ent = {"e": e, "b": b}
+            nuevo_nom = (clave.split(":")[1] if clave.upper().startswith("NUEVO:") and len(clave.split(":")) > 1 else "")
+            if es_sensible(e) or es_sensible(nuevo_nom):
+                # Dato sensible (Ley 1581 de 2012, arts. 5 a 7): no se mapea al catálogo ni se crea un campo; lo responde el titular.
+                t, clave, ent["s"] = "omitir", "", 1
             if t != "texto":
                 ent["t"] = t
             if clave.upper().startswith("NUEVO:"):
@@ -865,16 +870,39 @@ def _corto(v) -> str:
     return v if len(v) <= 60 else v[:57] + "…"
 
 
-def cambios(antes: dict | None, despues: dict) -> dict:
-    """Compara dos versiones de un elemento y devuelve el detalle que se guarda en DF_Auditoria, con la misma redacción que la versión de Claude."""
+def detalle_valor(antes, despues) -> str:
+    """Qué pasó con el valor de un campo, sin copiar el valor: la auditoría no guarda datos personales (minimización, Ley 1581 de 2012,
+    art. 4; 2.9). Así una supresión pedida por el titular no deja copias en un registro que no se puede editar. Misma redacción en index.html."""
+    a = "" if antes is None else str(antes).strip()
+    d = "" if despues is None else str(despues).strip()
+    if a == d:
+        return ""
+    if d == NA:
+        return "valor: marcado como «No aplica»"
+    if not d:
+        return "valor: borrado"
+    if not a:
+        return "valor: registrado"
+    if a == NA:
+        return "valor: registrado (antes «No aplica»)"
+    return "valor: actualizado"
+
+
+def cambios(antes: dict | None, despues: dict, ocultar=("Valor",)) -> dict:
+    """Compara dos versiones de un elemento y devuelve el detalle que se guarda en DF_Auditoria, con la misma redacción que la versión de Claude.
+    ocultar: columnas con datos de las personas (el valor de los campos del catálogo), de las que se registra qué pasó pero no el valor."""
     antes = antes or {}
     partes = []
     for k, v in despues.items():
         if k in _AUD_MUDO or k.startswith(("@", "{", "OData_")):
             continue
-        if k in ("CamposJson", "ValoresJson"):
+        if k in ("CamposJson", "ValoresJson", "Extra"):
             if antes and antes.get(k) != v:
-                partes.append("lectura del formato modificada" if k == "CamposJson" else "datos guardados del cliente modificados")
+                partes.append({"CamposJson": "lectura del formato modificada", "ValoresJson": "datos guardados del cliente modificados"}.get(k, "datos adicionales modificados"))
+            continue
+        if k in ocultar:
+            if antes and (dv := detalle_valor(antes.get(k), v)):
+                partes.append(dv)
             continue
         if antes and _corto(antes.get(k)) != _corto(v):
             partes.append(f"{_AUD_ETQ.get(k, k)}: {_corto(antes.get(k)) or 'vacío'} → {_corto(v) or 'vacío'}")

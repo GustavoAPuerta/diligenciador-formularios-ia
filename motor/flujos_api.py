@@ -127,10 +127,17 @@ def _slug_unico(nombre: str, usados) -> str:
 
 
 # ------------------------------------------------------------------ listas de SharePoint → datos del motor
-def _marca(i: dict):
-    """Confirmar = Sí/No puesto a mano por el administrador (columna Confirmar o clave confirmar de Extra); None = automático."""
-    v = i.get("Confirmar", (_j(i.get("Extra"), {}) or {}).get("confirmar"))
+def _marca(i: dict, clave: str = "confirmar", columna: str = "Confirmar"):
+    """Marca puesta a mano por el administrador (columna propia o clave de Extra); None = automático.
+    confirmar: declaración que exige confirmación; sensible: False si un administrador revisó que el campo no es un dato sensible."""
+    v = i.get(columna, (_j(i.get("Extra"), {}) or {}).get(clave))
     return None if v in (None, "") else _si(v)
+
+
+def _reclamo(i: dict):
+    """Leyenda «reclamo en trámite» (Ley 1581 de 2012, art. 15): {radicado, motivo, desde} en Extra mientras el reclamo no se resuelva."""
+    r = (_j(i.get("Extra"), {}) or {}).get("reclamo")
+    return r if isinstance(r, dict) and r else None
 
 
 def campos_de(items) -> list[dict]:
@@ -141,7 +148,7 @@ def campos_de(items) -> list[dict]:
                     "tipo": _txt(_v(i.get("Tipo"))) or "texto", "opcional": _si(i.get("Opcional")), "ambito": _txt(_v(i.get("Ambito"))) or "maestro",
                     "opciones": [o.strip() for o in ops.split(",") if o.strip()], "valor": _txt(i.get("Valor")), "noaplica": _si(i.get("NoAplica")),
                     "vigencia": _num(i.get("VigenciaDias")), "actualizado": _txt(i.get("Actualizado")), "ultimo_aviso": _txt(i.get("UltimoAviso")),
-                    "confirmar": _marca(i), "sp": i.get("ID", i.get("Id"))})
+                    "confirmar": _marca(i), "sensible": _marca(i, "sensible", "Sensible"), "reclamo": _reclamo(i), "sp": i.get("ID", i.get("Id"))})
     return [c for c in out if c["id"]]
 
 
@@ -159,10 +166,23 @@ def areas_de(items) -> list[dict]:
              "sp": i.get("ID")} for i in _lista(items) if i.get("Clave")]
 
 
-def plantillas_de(items) -> list[dict]:
-    return [{"id": _txt(i.get("Clave")), "nombre": _txt(i.get("Title")), "tipo": _txt(i.get("Tipo")) or "xlsx", "hoja": _txt(i.get("Hoja")) or None,
-             "cliente": _txt(i.get("ClienteClave")), "firma": _j(i.get("FirmaJson"), []), "campos": _j(i.get("CamposJson"), []),
-             "revisada": _si(i.get("Revisada")), "sp": i.get("ID")} for i in _lista(items) if i.get("Clave")]
+def plantillas_de(items, campos: list[dict] | None = None) -> list[dict]:
+    """Formatos de DF_Plantillas. Con el catálogo (campos), las casillas que piden un dato sensible se tratan como «omitir»:
+    no se exigen ni se diligencian aunque el formato se haya leído antes de la versión 2.9 (ver omitir_sensibles)."""
+    pls = [{"id": _txt(i.get("Clave")), "nombre": _txt(i.get("Title")), "tipo": _txt(i.get("Tipo")) or "xlsx", "hoja": _txt(i.get("Hoja")) or None,
+            "cliente": _txt(i.get("ClienteClave")), "firma": _j(i.get("FirmaJson"), []), "campos": _j(i.get("CamposJson"), []),
+            "revisada": _si(i.get("Revisada")), "sp": i.get("ID")} for i in _lista(items) if i.get("Clave")]
+    if campos is not None:
+        for p in pls:
+            p["campos"] = omitir_sensibles(p["campos"], campos)
+    return pls
+
+
+def omitir_sensibles(mapeo: list[dict], campos: list[dict]) -> list[dict]:
+    """Casillas del formato que usan un campo sensible del catálogo (seguridad.es_campo_sensible) → tipo omitir con la marca s.
+    Misma regla que mapeoDe en index.html."""
+    por_id = {c["id"]: c for c in campos}
+    return [{**e, "t": "omitir", "s": 1} if any(S.es_campo_sensible(por_id.get(k)) for k in M.claves(e)) else e for e in mapeo or []]
 
 
 def clientes_de(items) -> list[dict]:
@@ -232,10 +252,6 @@ def _aud(accion: str, tipo: str, elemento: str, detalle: str, ref, u: dict) -> d
             "Detalle": _txt(detalle)[:2000], "Referencia": _txt(ref)}
 
 
-def _ver(v) -> str:
-    return "No aplica" if v == M.NA else (_txt(v) or "vacío")
-
-
 def _plantilla_de(f: dict, pls: list[dict]):
     return next((p for p in pls if p["id"] == f["plantilla"]), None)
 
@@ -261,6 +277,19 @@ def _declaraciones(pl: dict, campos: list[dict], valores: dict) -> list[dict]:
     return out
 
 
+def _reclamos(pl: dict, campos: list[dict], valores: dict) -> list[dict]:
+    """Datos del formato con la leyenda «reclamo en trámite»: el titular reclamó y el reclamo aún no se resuelve (Ley 1581 de 2012, art. 15).
+    Se muestran en la misma tarjeta de confirmación que las declaraciones: una persona decide si se pueden enviar."""
+    por_id = {c["id"]: c for c in campos}
+    out = []
+    for k in _usadas(pl):
+        c = por_id.get(k)
+        if c and c.get("reclamo"):
+            v = valores.get(k, "")
+            out.append({"clave": k, "campo": c["nombre"], "valor": "No aplica" if v == M.NA else _txt(v), "radicado": _txt(c["reclamo"].get("radicado"))})
+    return out
+
+
 def _procedencia(pl: dict, campos: list[dict], f: dict) -> dict:
     """De dónde sale cada dato del formulario. Ninguno lo genera la IA: la IA solo ubicó las casillas del formato."""
     por_id, cuenta = {c["id"]: c for c in campos}, {"catalogo": 0, "formulario": 0, "automatico": 0, "noAplica": 0}
@@ -277,14 +306,24 @@ def _procedencia(pl: dict, campos: list[dict], f: dict) -> dict:
     return cuenta
 
 
-def _tarjeta_declaraciones(decl: list[dict], formulario: str) -> dict:
-    """Tarjeta adaptable del tema «Diligenciar formulario»: la persona confirma con un botón, no la IA."""
-    filas = [{"type": "FactSet", "facts": [{"title": d["campo"], "value": d["valor"] or "(vacío)"} for d in decl]}]
+def _tarjeta_declaraciones(decl: list[dict], formulario: str, recl: list[dict] | None = None) -> dict:
+    """Tarjeta adaptable del tema «Diligenciar formulario»: la persona confirma con un botón, no la IA.
+    recl: datos con «reclamo en trámite» del titular, que la persona revisa antes de enviarlos (2.9)."""
+    recl = recl or []
+    filas = [{"type": "FactSet", "facts": [{"title": d["campo"], "value": d["valor"] or "(vacío)"} for d in decl]}] if decl else []
+    if recl:
+        filas += [{"type": "TextBlock", "wrap": True, "weight": "Bolder", "color": "Warning", "text": "Datos con un reclamo en trámite del titular"},
+                  {"type": "TextBlock", "wrap": True, "isSubtle": True, "text": "La persona a la que pertenecen reclamó (corrección, actualización o supresión) y el reclamo aún no se resuelve. Verifica con el área de protección de datos que se puedan enviar."},
+                  {"type": "FactSet", "facts": [{"title": r["campo"], "value": f"{r['valor'] or '(vacío)'} · radicado {r['radicado'] or 'sin número'}"} for r in recl]}]
+    intro = (f"El formulario «{formulario}» presenta estas declaraciones en nombre de la empresa. Revisa cada respuesta antes de generar la versión final."
+             if decl else f"Antes de generar la versión final de «{formulario}», revisa estos datos.")
     return {"type": "AdaptiveCard", "$schema": "http://adaptivecards.io/schemas/adaptive-card.json", "version": "1.5",
-            "body": [{"type": "TextBlock", "text": "Confirmación de declaraciones", "weight": "Bolder", "size": "Medium", "wrap": True},
-                     {"type": "TextBlock", "wrap": True, "text": f"El formulario «{formulario}» presenta estas declaraciones en nombre de la empresa. Revisa cada respuesta antes de generar la versión final."},
+            "body": [{"type": "TextBlock", "text": "Confirmación de declaraciones" if decl else "Datos con reclamo en trámite", "weight": "Bolder", "size": "Medium", "wrap": True},
+                     {"type": "TextBlock", "wrap": True, "text": intro},
                      *filas,
-                     {"type": "Input.Toggle", "id": "confirmo", "title": "Confirmo que revisé estas declaraciones, que la información es verdadera y que estoy autorizado(a) para presentarla en nombre de la empresa.",
+                     {"type": "Input.Toggle", "id": "confirmo", "title": ("Confirmo que revisé estas declaraciones, que la información es verdadera y que estoy autorizado(a) para presentarla en nombre de la empresa."
+                                                                        if decl else "Confirmo que revisé estos datos y que se pueden enviar mientras se resuelve el reclamo.")
+                      + (" También revisé los datos con reclamo en trámite." if decl and recl else ""),
                       "valueOn": "true", "valueOff": "false", "wrap": True, "isRequired": True, "errorMessage": "Debes confirmar para continuar."}],
             "actions": [{"type": "Action.Submit", "title": "Confirmar y diligenciar", "data": {"accion": "confirmar_declaraciones"}},
                         {"type": "Action.Submit", "title": "Cancelar", "data": {"accion": "cancelar"}, "associatedInputs": "none"}]}
@@ -358,7 +397,9 @@ def interpretar(b: dict) -> dict:
                  # La lectura original de la IA se conserva para medir, al revisarla, cuánto quedó igual (exactitud de la lectura).
                  "Extra": json.dumps({"leidaIA": ahora(), "lecturaIA": r["campos"]}, ensure_ascii=False)}]
     f = {"id": idf, "nombre": nombre, "cliente": nom_cli}
-    det = f"Formato nuevo leído con IA: {len(r['campos'])} casillas y {len(crear_campos)} campo(s) nuevo(s). Un administrador debe revisar la lectura."
+    sens = sum(1 for e in r["campos"] if e.get("s"))
+    det = (f"Formato nuevo leído con IA: {len(r['campos'])} casillas y {len(crear_campos)} campo(s) nuevo(s). Un administrador debe revisar la lectura."
+           + (f" {sens} casilla(s) piden datos sensibles: no se diligencian." if sens else ""))
     return {"crear_cliente": crear_cliente, "crear_bloque": crear_bloque, "crear_campos": crear_campos, "crear_plantilla": crear_pl,
             "eventos": [_evento(f, "lectura", "Leyó un formato nuevo", u, detalle=det)],
             "respuesta": _resp(True, det + (f" Cliente: {nom_cli}." if nom_cli else " No identifiqué el cliente: hay que asignarlo."),
@@ -369,7 +410,8 @@ def interpretar(b: dict) -> dict:
 def revisar(b: dict) -> dict:
     u, f = usuario_de(b.get("usuario")), formulario_de(_obj(b.get("formulario")))
     data = _b64(b.get("archivo_b64") or b.get("archivo"))
-    pls, campos, bloques = plantillas_de(b.get("plantillas")), campos_de(b.get("campos")), bloques_de(b.get("bloques"))
+    campos, bloques = campos_de(b.get("campos")), bloques_de(b.get("bloques"))
+    pls = plantillas_de(b.get("plantillas"), campos)
     areas, clientes = {a["id"]: a for a in areas_de(b.get("areas"))}, clientes_de(b.get("clientes"))
     vacio = {"requiere_cliente": False, "actualizar": [], "eventos": []}
     pl = _plantilla_de(f, pls) or (M.reconocer(pls, M.detectar_tipo(f["nombre"], data), data) if data else None)
@@ -425,16 +467,25 @@ def revisar(b: dict) -> dict:
     decl = _declaraciones(pl, campos, {**valores_de(campos), **vf})
     if decl:
         msg += f" Incluye {len(decl)} declaración(es) en nombre de la empresa que una persona debe confirmar al diligenciar."
+    sens = [e.get("e", "") for e in pl["campos"] if e.get("s")]
+    if sens:
+        msg += (f" El formato pide {len(sens)} dato(s) sensible(s) ({', '.join(sens[:5])}{'…' if len(sens) > 5 else ''}): la herramienta no los diligencia; "
+                "los responde el titular directamente, si decide hacerlo (Ley 1581 de 2012, art. 6).")
+    recl = _reclamos(pl, campos, {**valores_de(campos), **vf})
+    if recl:
+        msg += f" {len(recl)} dato(s) tienen un reclamo en trámite del titular: se revisan antes de la versión final."
     return {"reconocido": True, "requiere_cliente": False, "actualizar": [act], "eventos": eventos,
             "respuesta": _resp(True, msg, {"idArchivo": f["id"], "cliente": cli["nombre"], "formato": pl["nombre"], "total": ev["total"], "completos": ev["completos"],
                                           "traidosDelCliente": len(previos), "estado": estado, "puedeDiligenciar": ev["puede_diligenciar"], "faltantes": tabla,
-                                          "inexistentes": inex, "lecturaRevisada": pl.get("revisada", False), "declaraciones": [d["campo"] for d in decl]})}
+                                          "inexistentes": inex, "lecturaRevisada": pl.get("revisada", False), "declaraciones": [d["campo"] for d in decl],
+                                          "datosSensiblesOmitidos": sens, "reclamosEnTramite": [r["campo"] for r in recl]})}
 
 
 # ------------------------------------------------------------------ F02 · Guardar campos (uno o varios)
 def guardar(b: dict) -> dict:
     u, f = usuario_de(b.get("usuario")), formulario_de(_obj(b.get("formulario")))
-    campos, bloques, pls = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}, plantillas_de(b.get("plantillas"))
+    campos, bloques = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}
+    pls = plantillas_de(b.get("plantillas"), campos)
     areas, clientes = {a["id"]: a for a in areas_de(b.get("areas"))}, clientes_de(b.get("clientes"))
     abiertos = [x for x in formularios_de(b.get("abiertos")) if x["id"] != f["id"]]
     entrada = _j(b.get("respuestas"), {})
@@ -476,7 +527,8 @@ def guardar(b: dict) -> dict:
             antes = M.NA if c["noaplica"] else c["valor"]
             c["valor"], c["noaplica"] = (c["valor"], True) if v == M.NA else (v, False)
             campos_act.append({"ID": c["sp"], "Title": c["nombre"], "Valor": c["valor"], "NoAplica": c["noaplica"], "Actualizado": hoy, "ActualizadoPor": u["nombre"]})
-        aud.append(_aud("editar", "Campo", c["nombre"], f"valor: {_ver(antes)} → {_ver(v)}", k, u))
+        if dv := M.detalle_valor(antes, v):   # qué pasó con el valor, sin copiarlo en la auditoría (2.9)
+            aud.append(_aud("editar", "Campo", c["nombre"], dv, k, u))
     valores = M.con_automaticos(valores_de(campos), campos)
     opc = {c["id"] for c in campos if c["opcional"]}
     pl_id = {p["id"]: p for p in pls}
@@ -523,7 +575,8 @@ def guardar(b: dict) -> dict:
 # ------------------------------------------------------------------ F02b · Tarjeta de campos pendientes
 def tarjeta(b: dict) -> dict:
     u, f = usuario_de(b.get("usuario")), formulario_de(_obj(b.get("formulario")))
-    campos, bloques, pls = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}, plantillas_de(b.get("plantillas"))
+    campos, bloques = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}
+    pls = plantillas_de(b.get("plantillas"), campos)
     areas = {a["id"]: a for a in areas_de(b.get("areas"))}
     pl = _plantilla_de(f, pls)
     if not pl:
@@ -542,7 +595,8 @@ def tarjeta(b: dict) -> dict:
 # ------------------------------------------------------------------ F03a · Consultar datos del formulario / F03b · Validar
 def datos(b: dict) -> dict:
     u, f = usuario_de(b.get("usuario")), formulario_de(_obj(b.get("formulario")))
-    campos, bloques, pls = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}, plantillas_de(b.get("plantillas"))
+    campos, bloques = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}
+    pls = plantillas_de(b.get("plantillas"), campos)
     pl = _plantilla_de(f, pls)
     if not pl:
         return {"respuesta": _resp(False, "Este formulario todavía no tiene formato asignado: primero ejecuta «Revisar formulario».")}
@@ -569,7 +623,8 @@ def datos(b: dict) -> dict:
 
 def validacion(b: dict) -> dict:
     u, f = usuario_de(b.get("usuario")), formulario_de(_obj(b.get("formulario")))
-    campos, bloques, pls = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}, plantillas_de(b.get("plantillas"))
+    campos, bloques = campos_de(b.get("campos")), {x["id"]: x for x in bloques_de(b.get("bloques"))}
+    pls = plantillas_de(b.get("plantillas"), campos)
     areas = {a["id"]: a for a in areas_de(b.get("areas"))}
     pl = _plantilla_de(f, pls)
     if not pl:
@@ -640,7 +695,8 @@ def diligenciar(b: dict) -> dict:
       cuando la persona pulsa «Confirmar» en la tarjeta (nunca la IA);
     - el historial guarda la huella SHA-256 del archivo, la procedencia de los datos y quién confirmó las declaraciones."""
     u, f = usuario_de(b.get("usuario")), formulario_de(_obj(b.get("formulario")))
-    data, pls, campos = _b64(b.get("archivo_b64") or b.get("archivo")), plantillas_de(b.get("plantillas")), campos_de(b.get("campos"))
+    data, campos = _b64(b.get("archivo_b64") or b.get("archivo")), campos_de(b.get("campos"))
+    pls = plantillas_de(b.get("plantillas"), campos)
     borrador, confirmado = _si(b.get("borrador")), _si(b.get("confirmado"))
     nada = {"archivo": [], "actualizar": [], "eventos": []}
     pl = _plantilla_de(f, pls)
@@ -656,12 +712,16 @@ def diligenciar(b: dict) -> dict:
         return {**nada, "respuesta": _resp(False, f"La lectura del formato «{pl['nombre']}» la hizo la IA y un administrador aún no la revisa. "
                                                   "Mientras tanto puedes pedir un borrador. El administrador la revisa en el portal (Configuración → Formatos reconocidos → "
                                                   "Revisar lectura → Guardar y marcar como revisada) o marcando Revisada = Sí en DF_Plantillas.", {"lecturaRevisada": False})}
-    decl = _declaraciones(pl, campos, valores)
-    tarjeta = _tarjeta_declaraciones(decl, f["nombre"]) if decl else None
-    if decl and not borrador and not confirmado:
-        return {**nada, "respuesta": _resp(False, f"Antes de la versión final, confirma {len(decl)} declaración(es) que el formulario presenta en nombre de la empresa: " +
-                                           "; ".join(f"{d['campo']}: {d['valor'] or '(vacío)'}" for d in decl) + ".",
-                                           {"requiereConfirmacion": True, "declaraciones": decl, "tarjeta": tarjeta, "tarjetaJson": json.dumps(tarjeta, ensure_ascii=False)})}
+    decl, recl = _declaraciones(pl, campos, valores), _reclamos(pl, campos, valores)
+    tarjeta = _tarjeta_declaraciones(decl, f["nombre"], recl) if decl or recl else None
+    if (decl or recl) and not borrador and not confirmado:
+        partes = []
+        if decl:
+            partes.append(f"confirma {len(decl)} declaración(es) que el formulario presenta en nombre de la empresa: " + "; ".join(f"{d['campo']}: {d['valor'] or '(vacío)'}" for d in decl))
+        if recl:
+            partes.append(f"revisa {len(recl)} dato(s) con un reclamo en trámite del titular: " + "; ".join(r["campo"] for r in recl))
+        return {**nada, "respuesta": _resp(False, "Antes de la versión final, " + "; y ".join(partes) + ".",
+                                           {"requiereConfirmacion": True, "declaraciones": decl, "reclamos": recl, "tarjeta": tarjeta, "tarjetaJson": json.dumps(tarjeta, ensure_ascii=False)})}
     tipo = M.detectar_tipo(f["nombre"], data)
     out = M.diligenciar(tipo, data, pl, valores)
     base = f["nombre"].rsplit(".", 1)[0]
@@ -675,11 +735,14 @@ def diligenciar(b: dict) -> dict:
            f"{proc['automatico']} automáticos, {proc['noAplica']} no aplica; ninguno generado por IA.")
     if decl:
         det += f" Declaraciones confirmadas por {u['nombre']} ({u['correo']}): " + "; ".join(d["campo"] for d in decl) + "."
+    if recl:
+        det += f" Datos con reclamo en trámite revisados por {u['nombre']}: " + "; ".join(f"{r['campo']} ({r['radicado'] or 'sin radicado'})" for r in recl) + "."
     return {"archivo": archivo, "actualizar": [{"ID": f["id"], "Estado": "Diligenciado", "DiligenciadoEn": f["diligenciado_en"] if ya and f["diligenciado_en"] else hoy,
                                                "DiligenciadoPor": u["nombre"], "CompletoEn": f["completo_en"] or hoy}],
             "eventos": [_evento(f, "descarga" if ya else "diligenciado", "Descargó de nuevo" if ya else "Diligenció el formulario", u, detalle=det)],
             "respuesta": _resp(True, "Listo: el formulario quedó diligenciado en su formato original. Revísalo antes de enviarlo al cliente.",
-                               {"borrador": False, "sha256": huella, "procedencia": proc, "declaracionesConfirmadas": [d["campo"] for d in decl]})}
+                               {"borrador": False, "sha256": huella, "procedencia": proc, "declaracionesConfirmadas": [d["campo"] for d in decl],
+                                "reclamosRevisados": [r["campo"] for r in recl]})}
 
 
 # ------------------------------------------------------------------ F06a · Consultar formularios / F15 · Inicio
@@ -1046,7 +1109,7 @@ def auditar(b: dict) -> dict:
     limpio = {k: v for k, v in el.items() if not k.startswith(("{", "@")) and k not in ("Editor", "Author")}
     if antes:
         antes = {k: antes.get(k) for k in limpio}
-    r = M.cambios(antes, limpio)
+    r = M.cambios(antes, limpio, ocultar=("Valor",) if lista == "DF_Campos" else ())
     if not r["hay_cambios"]:
         return {"auditar": False, "auditoria": [], "respuesta": _resp(True, "Sin cambios que auditar.")}
     item = {"Title": _txt(el.get("Title"))[:255], "Fecha": ahora(), "Usuario": nombre, "Correo": correo, "Accion": r["accion"], "Tipo": TIPO_LISTA.get(lista, lista),

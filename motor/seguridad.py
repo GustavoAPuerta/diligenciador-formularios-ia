@@ -92,7 +92,10 @@ def huella(data: bytes) -> str:
 DECLARACION = re.compile(
     r"declar|juramen|expuest[ao]s?\s+pol[ií]tic|\bpep\b|origen\s+de\s+(los\s+)?(fondos|recursos|bienes|ingresos)|\bl[ií]cit|lavado\s+de\s+activos|"
     r"financiaci[oó]n\s+del\s+terrorismo|sarlaft|sagrilaft|\blaft\b|\bla/ft\b|autoriz|consentimiento|\bconsiento\b|acepto|acepta\s+(los\s+)?t[eé]rminos|"
-    r"tratamiento\s+de\s+(mis\s+|los\s+|sus\s+)?datos|habeas\s+data|certific[oa]\s+que|bajo\s+la\s+gravedad",
+    r"tratamiento\s+de\s+(mis\s+|los\s+|sus\s+)?datos|habeas\s+data|certific[oa]\s+que|bajo\s+la\s+gravedad|"
+    # habeas data financiero (Ley 1266 de 2008): consulta y reporte ante centrales de riesgo u operadores de información (2.9)
+    r"centrales?\s+de\s+(riesgo|informaci[oó]n)|operador(es)?\s+de\s+(informaci[oó]n|bancos\s+de\s+datos)|datacr[eé]dito|transunion|\bcifin\b|"
+    r"experian|procr[eé]dito|consult(a|ar)\s+y\s+report|ley\s+1266",
     re.I)
 
 
@@ -102,6 +105,33 @@ def es_declaracion(campo: dict) -> bool:
     if marca is True or marca is False:
         return marca
     return bool(DECLARACION.search(str(campo.get("nombre") or "")))
+
+
+# Datos sensibles (Ley 1581 de 2012, arts. 5 a 7; Decreto 1377 de 2013, art. 6) y datos de niños, niñas y adolescentes.
+# La herramienta no los diligencia: si un formato los pide, la casilla se omite y la responde el titular fuera de la herramienta.
+# La misma expresión está en la aplicación (RE_SENSIBLE en index.html); herramientas/test_privacidad.py comprueba que coincidan.
+SENSIBLE = re.compile(
+    r"estado\s+de\s+salud|condici[oó]n(es)?\s+(de\s+salud|m[eé]dicas?)|historia\s+cl[ií]nica|historial\s+m[eé]dico|diagn[oó]stico\s+(m[eé]dico|cl[ií]nico)|"
+    r"discapacidad|alergias?\b|tipo\s+de\s+sangre|grupo\s+sangu[ií]neo|factor\s+rh|\brh\s*[+-]|\bgs\W{0,3}(y\s+)?rh\b|"
+    r"huellas?(?!\s+(de\s+)?(carbono|h[ií]drica|ambiental|ecol[oó]gica))|biom[eé]tric|reconocimiento\s+facial|"
+    r"origen\s+(racial|[eé]tnico)|\betnias?\b|\brazas?\b|grupo\s+[eé]tnico|pertenencia\s+[eé]tnica|autorreconocimiento|"
+    r"orientaci[oó]n\s+(pol[ií]tica|sexual)|afiliaci[oó]n\s+(pol[ií]tica|sindical)|ideolog[ií]a|militancia|"
+    r"religi[oó]n|religios[ao]s?|convicci[oó]n(es)?\s+(religiosas?|filos[oó]ficas?)|creencias?\s+(religiosas?|filos[oó]ficas?)|"
+    r"sindica(l|to)|vida\s+sexual|identidad\s+de\s+g[eé]nero|"
+    r"menor(es)?\s+de\s+edad|ni[nñ]os,?\s+ni[nñ]as\s+y\s+adolescentes|\bnna\b|hijos\s+menores",
+    re.I)
+
+
+def es_sensible(texto) -> bool:
+    """True si la etiqueta o el nombre describe un dato sensible o de menores de edad."""
+    return bool(SENSIBLE.search(str(texto or "")))
+
+
+def es_campo_sensible(campo: dict | None) -> bool:
+    """Campo del catálogo con nombre de dato sensible, salvo que un administrador haya revisado que no lo es (sensible = False)."""
+    if not campo or campo.get("sensible") is False:
+        return False
+    return campo.get("sensible") is True or es_sensible(campo.get("nombre"))
 
 
 # ---------------------------------------------------------------- token de Entra ID para /api/ia

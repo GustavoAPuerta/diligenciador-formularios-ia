@@ -127,6 +127,8 @@ chk(r["valido"] and len(r["campos_actualizar"]) + sum(1 for k in valores if next
 act = next(x for x in r["formularios_actualizar"] if x["ID"] == 7)
 chk(act["Faltantes"] == 15 - len(tes_keys), f"el formulario baja de 15 a {act['Faltantes']} faltantes")
 chk(any(e["Evento"] == "campos" and e["Area"] == "Tesorería" for e in r["eventos"]) and len(r["auditoria"]) == len(valores), "registra evento por área y auditoría por campo")
+chk(all(a["Detalle"].startswith("valor: ") and not any(v and v in a["Detalle"] for v in valores.values()) for a in r["auditoria"]),
+    "la auditoría dice qué pasó con cada valor sin copiar los datos (minimización, 2.9)")
 otro = [x for x in r["formularios_actualizar"] if x["ID"] == 9]
 print("     (también actualiza el PDF en proceso:", bool(otro), ")")
 for ca in r["campos_actualizar"]:
@@ -244,7 +246,8 @@ print("F12 · Auditoría automática")
 antes = {**CAMPOS[5], "VersionLabel": "1.0"}
 despues = {**CAMPOS[5], "Valor": "otro valor", "Editor": {"Email": "jefe@contoso.com", "DisplayName": "Jefe"}, "Modified": "2026-11-17T10:00:00Z", "OrigenPortal": None}
 r = F.auditar({"lista": "DF_Campos", "elemento": despues, "versiones": {"value": [antes, {**despues, "VersionLabel": "2.0"}]}, "cuenta_servicio": "svc@contoso.com"})
-chk(r["auditar"] and "valor:" in r["auditoria"][0]["Detalle"], "audita el cambio hecho a mano con valor anterior y nuevo")
+chk(r["auditar"] and "valor: actualizado" in r["auditoria"][0]["Detalle"] and "otro valor" not in r["auditoria"][0]["Detalle"]
+    and (CAMPOS[5]["Valor"] or "§") not in r["auditoria"][0]["Detalle"], "audita el cambio hecho a mano sin copiar el valor anterior ni el nuevo (2.9)")
 r = F.auditar({"lista": "DF_Campos", "elemento": {**despues, "Editor": {"Email": "svc@contoso.com"}}, "versiones": [antes], "cuenta_servicio": "svc@contoso.com"})
 chk(not r["auditar"], "ignora los cambios de la cuenta de servicio (ya auditados)")
 r = F.auditar({"lista": "DF_Campos", "elemento": {**despues, "OrigenPortal": "2026-11-17T09:59:30Z"}, "versiones": [antes]})

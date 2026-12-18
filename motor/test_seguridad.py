@@ -140,6 +140,50 @@ r = F.diligenciar({**base, "borrador": True})
 chk(r["respuesta"]["ok"] and r["archivo"], "pero sí permite el borrador para revisar posiciones")
 PL[0]["Revisada"] = True
 
+print("Habeas data (2.9): datos sensibles, reclamos en trámite y auditoría sin valores")
+for t in ("Tipo de sangre", "GS y RH", "Huella índice derecho", "Origen étnico", "Afiliación sindical", "Religión", "Orientación sexual", "Discapacidad",
+          "Menores de edad a cargo"):
+    chk(S.es_sensible(t), f"«{t}» es un dato sensible o de menores")
+for t in ("Razón social", "Huella de carbono", "Gerente de RH", "Persona expuesta políticamente (PEP)", "Salud ocupacional (responsable SST)",
+          "Política de tratamiento de datos", "Tarjeta de identidad"):
+    chk(not S.es_sensible(t), f"«{t}» no es un dato sensible (sin falsos positivos)")
+chk(S.es_campo_sensible({"nombre": "Grupo sanguíneo"}) and not S.es_campo_sensible({"nombre": "Grupo sanguíneo", "sensible": False}),
+    "un administrador puede marcar que un campo no es sensible (Extra.sensible = false)")
+chk(all(S.es_declaracion({"nombre": t}) for t in ("Consulta en centrales de riesgo", "Consulta y reporte a operadores de información", "Reporte a Datacrédito")),
+    "reconoce las autorizaciones de consulta y reporte a centrales de riesgo (Ley 1266 de 2008) como declaraciones")
+chk([M.detalle_valor(a, d) for a, d in (("", "x"), ("x", ""), ("x", "y"), ("x", M.NA), (M.NA, "x"), ("x", "x"))] ==
+    ["valor: registrado", "valor: borrado", "valor: actualizado", "valor: marcado como «No aplica»", "valor: registrado (antes «No aplica»)", ""],
+    "la auditoría describe qué pasó con el valor sin copiarlo")
+clave_rep = CAMPOS[0]["Clave"]
+lect = M.interpretar_lectura("NOMBRE|Formato con datos sensibles\nC|Representante|Tipo de sangre del representante|NUEVO:Tipo de sangre:otros|texto|F20||\n"
+                             f"C|Representante|Huella índice derecho|{clave_rep}|texto|F21||\nC|Representante|Nombre del representante|{clave_rep}|texto|F22||",
+                             "xlsx", F.campos_de(CAMPOS), F.bloques_de([]))
+sens = [e for e in lect["campos"] if e.get("s")]
+chk(len(sens) == 2 and all(e.get("t") == "omitir" and "k" not in e for e in sens) and not lect["nuevos"] and lect["campos"][2].get("k") == clave_rep,
+    "la lectura con IA omite las casillas sensibles: no las mapea al catálogo ni crea campos para ellas")
+CAMPOS_S = CAMPOS + [{**CAMPOS[0], "ID": 900, "Title": "Grupo sanguíneo del representante", "Clave": "grupo_sangre", "Valor": "O+"},
+                     {**CAMPOS[0], "ID": 901, "Title": "Discapacidad (revisado: es el nombre de un producto)", "Clave": "prod_disc", "Valor": "Sí",
+                      "Extra": json.dumps({"sensible": False})}]
+PL_S = [{**PL[0], "Clave": "pl_sens", "CamposJson": json.dumps(campos_decl + [{"e": "Grupo sanguíneo", "k": "grupo_sangre", "d": {"c": "AZ210"}},
+                                                                                {"e": "Producto", "k": "prod_disc", "d": {"c": "AZ211"}}])}]
+pls_s = F.plantillas_de(PL_S, F.campos_de(CAMPOS_S))[0]["campos"]
+chk(next(e for e in pls_s if e.get("k") == "grupo_sangre").get("t") == "omitir" and next(e for e in pls_s if e.get("k") == "prod_disc").get("t") != "omitir",
+    "un formato leído antes de la 2.9 no diligencia el campo sensible del catálogo, salvo el revisado como no sensible")
+r = F.revisar({**base, "formulario": {**FORM, "PlantillaClave": "pl_sens"}, "plantillas": PL_S, "campos": CAMPOS_S, "areas": [],
+               "bloques": [{"ID": 1, "Title": b["nombre"], "Clave": b["id"], "AreaClave": b["area"]} for b in SEM["bloques"]],
+               "clientes": [{"ID": 1, "Title": "CALDERAS DEMO S.A.S.", "Clave": pl_x["cliente"], "NIT": "", "ValoresJson": "{}"}]})
+chk(r["respuesta"]["datos"]["datosSensiblesOmitidos"] == ["Grupo sanguíneo"] and "art. 6" in r["respuesta"]["mensaje"], "el informe dice qué datos sensibles no se diligencian")
+CAMPOS_R = [dict(c) for c in CAMPOS]
+i_rep = next(i for i, c in enumerate(CAMPOS_R) if c["Clave"] in {k for e in pl_x["campos"] for k in M.claves(e)})
+CAMPOS_R[i_rep]["Extra"] = json.dumps({"reclamo": {"radicado": "SOL-2026-001", "motivo": "supresion", "desde": "2026-12-01"}})
+r = F.diligenciar({**base, "campos": CAMPOS_R, "confirmado": False})
+d = r["respuesta"]["datos"]
+chk(not r["archivo"] and d["requiereConfirmacion"] and [x["radicado"] for x in d["reclamos"]] == ["SOL-2026-001"]
+    and "reclamo en trámite" in json.dumps(d["tarjeta"], ensure_ascii=False), "un dato con «reclamo en trámite» se revisa en la tarjeta antes de la versión final")
+r = F.diligenciar({**base, "campos": CAMPOS_R, "confirmado": True})
+chk(r["archivo"] and "reclamo en trámite revisados por Admin TI" in r["eventos"][0]["Detalle"] and "SOL-2026-001" in r["eventos"][0]["Detalle"],
+    "el historial guarda quién revisó los datos con reclamo en trámite")
+
 print("F08 · Retención de borradores y exportaciones")
 viejo, nuevo = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=45)).isoformat().replace("+00:00", "Z"), dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
 forms = [{"ID": 31, "{FilenameWithExtension}": "a (borrador).xlsx", "{Path}": "DF_Formularios/Diligenciados/Borradores/", "Created": viejo},
